@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScamShield — Is this message a scam?</title>
+  <meta name="description" content="Paste a message, upload a screenshot or record a voice note. ScamShield tells you in your language if it's a scam, why, and what to do." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">🛡️</span> ScamShield</div>
+    <span class="tag">AI scam checker · any language</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Is this message a scam?</h1>
+      <p>Paste it, upload a screenshot, or record what the caller said. Get a clear answer in your language — and know exactly what to do next.</p>
+    </section>
+
+    <section class="card" id="input-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="text" role="tab" aria-selected="true">✉️ Text</button>
+        <button class="tab" data-tab="image" role="tab" aria-selected="false">🖼️ Screenshot</button>
+        <button class="tab" data-tab="audio" role="tab" aria-selected="false">🎙️ Voice</button>
+      </div>
+
+      <div class="panel" data-panel="text">
+        <textarea id="text" rows="6" placeholder="Paste the suspicious SMS, WhatsApp or email here…"></textarea>
+        <div class="examples">
+          <span>Try an example:</span>
+          <button class="chip" data-example="bank">Bank KYC</button>
+          <button class="chip" data-example="arrest">Digital arrest</button>
+          <button class="chip" data-example="job">Job offer</button>
+          <button class="chip" data-example="family">"Hi Mum"</button>
+          <button class="chip" data-example="safe">Normal message</button>
+        </div>
+      </div>
+
+      <div class="panel hidden" data-panel="image">
+        <label class="drop" id="drop">
+          <input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden />
+          <span id="drop-label">📷 Tap to choose a screenshot, or drop it here</span>
+          <img id="preview" alt="" class="hidden" />
+        </label>
+      </div>
+
+      <div class="panel hidden" data-panel="audio">
+        <div class="rec">
+          <button id="rec-btn" class="rec-btn" aria-label="Start recording">●</button>
+          <div>
+            <div id="rec-status">Tap to record what the caller said (max 60 s)</div>
+            <audio id="rec-player" controls class="hidden"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="options">
+        <label>Answer in
+          <select id="language">
+            <option>English</option><option>Hindi</option><option>Bengali</option><option>Tamil</option>
+            <option>Telugu</option><option>Marathi</option><option>Gujarati</option><option>Kannada</option>
+            <option>Malayalam</option><option>Punjabi</option><option>Urdu</option><option>French</option>
+            <option>Spanish</option><option>Portuguese</option><option>Arabic</option><option>Swahili</option>
+            <option>Yoruba</option><option>Hausa</option><option>Indonesian</option><option>Chinese</option>
+          </select>
+        </label>
+        <label>I live in
+          <select id="country"></select>
+        </label>
+      </div>
+
+      <button id="analyze" class="primary">Check this message</button>
+      <p class="privacy">🔒 We don't store your messages. Never share OTPs or passwords — even here.</p>
+    </section>
+
+    <section id="result" class="card result hidden" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Built with Google Gemini · ScamShield is a helper, not a guarantee — when in doubt, contact the organisation through its official channel.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

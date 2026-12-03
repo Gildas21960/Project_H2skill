@@ -3,6 +3,7 @@
 import json
 import logging
 import os
+import time
 
 from .heuristics import analyze_offline
 from .prompts import RESPONSE_SCHEMA, SYSTEM_PROMPT, USER_TEMPLATE
@@ -10,6 +11,8 @@ from .prompts import RESPONSE_SCHEMA, SYSTEM_PROMPT, USER_TEMPLATE
 log = logging.getLogger("scamshield")
 
 MAX_TEXT_CHARS = 8000
+COOLDOWN_SECONDS = 120  # skip a failing model for 2 minutes
+_cooldown: dict[str, float] = {}
 LEVELS = {"safe", "suspicious", "dangerous"}
 
 
@@ -18,8 +21,10 @@ def _client():
     if not key:
         return None
     from google import genai
+    from google.genai import types
 
-    return genai.Client(api_key=key)
+    # 25 s per call so a stuck model never freezes the demo
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=25_000))
 
 
 def _normalise(result: dict) -> dict:
@@ -78,23 +83,43 @@ def analyze(
     if audio:
         parts.append(types.Part.from_bytes(data=audio[0], mime_type=audio[1]))
 
-    try:
-        response = client.models.generate_content(
-            model=os.getenv("GEMINI_MODEL", "gemini-flash-latest"),
-            contents=[types.Content(role="user", parts=parts)],
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                response_mime_type="application/json",
-                response_schema=RESPONSE_SCHEMA,
-                temperature=0.2,
-            ),
-        )
-        result = _normalise(json.loads(response.text))
-        result["mode"] = "gemini"
-        return result
-    except Exception as exc:  # network, quota, bad JSON...
-        log.warning("Gemini call failed, using offline mode: %s", exc)
-        result = analyze_offline(text)
-        result["mode"] = "offline"
-        result["notice"] = "AI service unavailable, offline checker used."
-        return result
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT,
+        response_mime_type="application/json",
+        response_schema=RESPONSE_SCHEMA,
+        temperature=0.2,
+    )
+    # Try each model in order: busy (503), rate-limited (429) or retired (404)
+    # models are skipped so the demo keeps working.
+    models = _models()
+    ready = [m for m in models if _cooldown.get(m, 0) < time.time()] or models
+    for model in ready:
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=[types.Content(role="user", parts=parts)],
+                config=config,
+            )
+            result = _normalise(json.loads(response.text))
+            result["mode"] = "gemini"
+            result["model"] = model
+            return result
+        except Exception as exc:  # busy model, quota, network, bad JSON...
+            log.warning("Gemini model %s failed: %s", model, str(exc)[:200])
+            _cooldown[model] = time.time() + COOLDOWN_SECONDS
+
+    result = analyze_offline(text)
+    result["notice"] = "AI service unavailable, offline checker used."
+    return result
+
+
+# Fast, reliable model first; larger models as backups.
+DEFAULT_MODELS = "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.5-flash,gemini-3.1-flash-lite"
+
+
+def _models() -> list[str]:
+    models = [m.strip() for m in os.getenv("GEMINI_MODELS", DEFAULT_MODELS).split(",") if m.strip()]
+    preferred = os.getenv("GEMINI_MODEL", "").strip()
+    if preferred:
+        models = [preferred] + [m for m in models if m != preferred]
+    return models

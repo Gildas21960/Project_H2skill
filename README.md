@@ -88,3 +88,9 @@ Messages are analysed and then discarded. Nothing is stored. The app never asks 
 ---
 
 Made by **Scoth SOTOHOU**.
+
+## Demo samples
+
+The `samples/` folder has ready-made inputs for a quick demo:
+- `electricity_scam.png`: a WhatsApp-style "electricity disconnection" scam (Screenshot tab)
+- `fake_bank_call.wav`: a fake "bank fraud department" call asking for an OTP (Voice tab, or upload)

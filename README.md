@@ -68,7 +68,11 @@ pip install pytest httpx
 pytest -q
 ```
 
-## Deploy (Google Cloud Run)
+## Deploy
+
+**Render (free):** New → Blueprint → pick this repo → paste `GEMINI_API_KEY` → Apply. Config is in `render.yaml`.
+
+**Google Cloud Run:**
 
 ```bash
 gcloud run deploy scamshield --source . --region asia-south1 --allow-unauthenticated --set-env-vars GEMINI_API_KEY=YOUR_KEY

@@ -2,6 +2,8 @@
 
 **ScamShield** helps anyone, in any language, find out whether a message is a scam, **why**, and **what to do next**. You can paste an SMS, WhatsApp or email message, upload a screenshot, or record what a caller said.
 
+🌐 **Live demo:** https://scamshield-o4al.onrender.com  _(free hosting: the first visit may take ~50 s to wake up)_
+
 Built for **PromptWars x UDTech India 2026** · Powered by **Google Gemini**.
 
 ---

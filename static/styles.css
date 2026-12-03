@@ -82,6 +82,7 @@ textarea {
 }
 .rec-btn.recording { animation: pulse 1s infinite; }
 @keyframes pulse { 50% { transform: scale(1.08); opacity: .8; } }
+.upload { display: inline-block; margin-top: 8px; }
 #rec-status { color: var(--muted); margin-bottom: 6px; }
 .options { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
 .options label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 4px; flex: 1; min-width: 150px; }

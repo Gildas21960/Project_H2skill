@@ -14,7 +14,7 @@ from .helplines import HELPLINES, get_helplines  # noqa: E402
 STATIC = Path(__file__).resolve().parent.parent / "static"
 MAX_UPLOAD = 8 * 1024 * 1024  # 8 MB
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/heic"}
-AUDIO_TYPES = {"audio/webm", "audio/ogg", "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/mp4", "audio/aac"}
+AUDIO_TYPES = {"audio/webm", "audio/ogg", "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/mp4", "audio/aac", "audio/x-m4a", "audio/m4a", "audio/opus", "audio/flac"}
 
 app = FastAPI(title="ScamShield", version="1.0.0")
 

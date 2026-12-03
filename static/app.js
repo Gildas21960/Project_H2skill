@@ -113,6 +113,16 @@ $("#rec-btn").addEventListener("click", async () => {
   }
 });
 
+$("#audio-file").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  audioBlob = file;
+  const player = $("#rec-player");
+  player.src = URL.createObjectURL(file);
+  player.classList.remove("hidden");
+  $("#rec-status").textContent = "✔ " + file.name;
+});
+
 // ---------- analyse ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -123,8 +133,8 @@ $("#analyze").addEventListener("click", async () => {
   if (activeTab === "text") form.append("text", $("#text").value);
   if (activeTab === "image" && imageFile) form.append("image", imageFile);
   if (activeTab === "audio" && audioBlob) {
-    const ext = audioBlob.type.includes("mp4") ? "m4a" : audioBlob.type.includes("ogg") ? "ogg" : "webm";
-    form.append("audio", audioBlob, "voice." + ext);
+    const ext = audioBlob.type.includes("mp4") ? "m4a" : audioBlob.type.includes("ogg") ? "ogg" : audioBlob.type.includes("wav") ? "wav" : audioBlob.type.includes("mpeg") ? "mp3" : "webm";
+    form.append("audio", audioBlob, audioBlob.name || "voice." + ext);
   }
 
   const btn = $("#analyze");

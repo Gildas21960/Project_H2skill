@@ -16,7 +16,8 @@ A multilingual AI scam checker: paste a message, drop a screenshot or record a c
 
 - Live demo: https://scamshield-o4al.onrender.com
 - GitHub: https://github.com/SOTOHOU/scamshield
-- Demo video: _(paste your YouTube / Drive link here)_
+- LinkedIn post: _(paste your post link here)_
+- Demo video (optional): _(paste your YouTube / Drive link here)_
 
 ---
 

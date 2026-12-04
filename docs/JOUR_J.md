@@ -1,26 +1,36 @@
-# Checklist du jour J — samedi 5 décembre 2026 (heure du Bénin)
+# Checklist du jour J — samedi 5 décembre 2026
 
-Fenêtre de soumission : **3h30 → 15h30**. Finale : 12h30 → 13h30.
-**Objectif : soumettre avant 12h**, pour garder de la marge.
+Les soumissions ouvrent le **5 décembre à 00h00** (mail des organisateurs). Elles ferment à **15h30, heure du Bénin** (page Hack2skill).
+**Objectif : avoir soumis avant 12h.**
+Thème : **Innovation ouverte**, aucun sujet imposé. ScamShield convient tel quel ✅
 
-## Avant le 5 (aujourd'hui / demain)
-- [x] Inscription au hackathon
-- [ ] Suivre UDTech India sur LinkedIn et Instagram (obligatoire)
-- [ ] Tester l'app en ligne sur ton téléphone
-- [ ] Enregistrer la vidéo de démo (voir `DEMO_SCRIPT.md`) et la mettre sur YouTube en « Non répertoriée »
-- [ ] Relire `SUBMISSION.md`, puis ajouter le lien de la vidéo
+## Ce que les organisateurs demandent (mail du 4 décembre)
+| Exigence | Statut |
+|---|---|
+| 1. Dépôt GitHub **public** + tout le code + README | ✅ https://github.com/SOTOHOU/scamshield |
+| 2. URL du projet **déployé**, qui fonctionne | ✅ https://scamshield-o4al.onrender.com |
+| 3. **Publication LinkedIn** avec les tags UDTech India, Hack2skill et Google for Developers | ⏳ texte prêt dans `LINKEDIN_POST.md` |
 
-## Le 5, dès l'ouverture
-1. Connecte-toi sur Hack2skill et lis le **sujet officiel** et le **formulaire de soumission** (quels champs ? vidéo ? slides ? GitHub ?).
-2. Envoie-moi une capture du sujet et du formulaire. On vérifie que ScamShield correspond :
-   - si le thème est libre, « Open Innovation » ou « Societal Benefit » : on soumet tel quel, avec quelques améliorations ;
-   - si le sujet est imposé : on adapte (le texte, le prompt, l'interface).
-3. Ouvre https://scamshield-o4al.onrender.com pour réveiller le serveur.
-4. Je fais les adaptations, je les teste, je les envoie sur GitHub (Render met à jour tout seul).
-5. Tu remplis le formulaire avec les blocs de `SUBMISSION.md`. C'est **toi** qui cliques sur **Submit**.
-6. Fais une capture de la confirmation de soumission.
+(Si tu ne peux pas publier sur LinkedIn, ils acceptent l'URL de ton profil LinkedIn, mais la publication rapporte plus de points.)
 
-## Liens à avoir sous la main
+## Avant de soumettre
+- [x] Inscription
+- [ ] Suivre UDTech India sur LinkedIn et Instagram
+- [ ] Publier le post LinkedIn (`LINKEDIN_POST.md`) et copier son lien
+- [ ] Ouvrir l'app 1 à 2 minutes avant, pour réveiller le serveur
+- [ ] (Facultatif, mais ça marque des points) Enregistrer la vidéo de démo (`DEMO_SCRIPT.md`) et l'ajouter au post LinkedIn
+
+## Soumission sur Hack2skill
+1. Connecte-toi sur Hack2skill → l'événement PromptWars → **Submit**.
+2. Remplis avec :
+   - **GitHub** : https://github.com/SOTOHOU/scamshield
+   - **URL déployée** : https://scamshield-o4al.onrender.com
+   - **URL du post LinkedIn** : (le lien copié)
+   - **Description / détails du projet** : les blocs de `SUBMISSION.md`
+3. Si un champ inattendu apparaît, envoie-moi une capture.
+4. C'est **toi** qui cliques sur **Submit**. Fais ensuite une capture de la confirmation.
+
+## Liens utiles
 - App : https://scamshield-o4al.onrender.com
 - GitHub : https://github.com/SOTOHOU/scamshield
 - Render : https://dashboard.render.com
@@ -28,5 +38,5 @@ Fenêtre de soumission : **3h30 → 15h30**. Finale : 12h30 → 13h30.
 
 ## En cas de problème
 - **L'app ne répond pas** : attends 60 s (réveil du serveur), puis recharge la page.
-- **« Offline checker used »** : quota Gemini atteint ou service saturé. L'app répond quand même. Préviens-moi.
+- **« Offline checker used »** : Gemini est saturé ou le quota est atteint. L'app répond quand même. Préviens-moi.
 - **Render affiche « Failed »** : envoie-moi une capture des logs.

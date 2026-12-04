@@ -141,11 +141,12 @@ $("#analyze").addEventListener("click", async () => {
   btn.disabled = true;
   btn.textContent = "Checking…";
   const out = $("#result");
+  synth?.cancel();
   try {
     const res = await fetch("/api/analyze", { method: "POST", body: form });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Something went wrong");
-    render(data);
+    render(data, $("#language").value);
   } catch (err) {
     out.innerHTML = `<p class="error">⚠️ ${esc(err.message)}</p>`;
     out.classList.remove("hidden");
@@ -155,19 +156,111 @@ $("#analyze").addEventListener("click", async () => {
   }
 });
 
-function render(d) {
-  const L = LEVEL[d.risk_level] || LEVEL.suspicious;
-  const flags = (d.red_flags || [])
-    .map((f) => `<li><strong>${esc(f.signal)}</strong><span>${esc(f.explanation)}</span></li>`)
-    .join("");
-  const actions = (d.actions || []).map((a) => `<li>${esc(a)}</li>`).join("");
-  const help = (d.helplines?.items || [])
+// ---------- installable app (PWA) + Android "Share to ScamShield" ----------
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  $("#install").classList.remove("hidden");
+});
+$("#install").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $("#install").classList.add("hidden");
+});
+// A message shared from WhatsApp/SMS arrives as /?text=...&title=...&url=...
+(() => {
+  const p = new URLSearchParams(location.search);
+  const shared = [p.get("title"), p.get("text"), p.get("url")].filter(Boolean).join("\n").trim();
+  if (shared) {
+    $("#text").value = shared.slice(0, 8000);
+    history.replaceState(null, "", "/");
+  }
+})();
+
+// ---------- read aloud (browser speech, free, works offline on most phones) ----------
+const LANG_CODES = {
+  English: "en-IN", Hindi: "hi-IN", Bengali: "bn-IN", Tamil: "ta-IN", Telugu: "te-IN", Marathi: "mr-IN",
+  Gujarati: "gu-IN", Kannada: "kn-IN", Malayalam: "ml-IN", Punjabi: "pa-IN", Urdu: "ur-PK", French: "fr-FR",
+  Spanish: "es-ES", Portuguese: "pt-BR", Arabic: "ar-SA", Swahili: "sw-KE", Yoruba: "yo-NG", Hausa: "ha-NG",
+  Indonesian: "id-ID", Chinese: "zh-CN",
+};
+const synth = window.speechSynthesis;
+if (synth) synth.getVoices(); // some browsers load voices lazily
+
+function speak(text, language, btn) {
+  if (!synth) { btn.textContent = "🔇 Not supported on this browser"; return; }
+  if (synth.speaking) { synth.cancel(); btn.textContent = "🔊 Listen"; return; }
+  const code = LANG_CODES[language] || "en-IN";
+  const base = code.split("-")[0];
+  const voices = synth.getVoices();
+  const voice = voices.find((v) => v.lang === code) || voices.find((v) => v.lang.toLowerCase().startsWith(base));
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = code;
+  if (voice) u.voice = voice;
+  u.rate = 0.9; // a bit slower: easier for elderly listeners
+  u.onend = u.onerror = () => { btn.textContent = "🔊 Listen"; };
+  btn.textContent = "⏹ Stop";
+  synth.speak(u);
+  if (!voice && voices.length) {
+    setTimeout(() => {
+      if (!synth.speaking) btn.textContent = `🔇 No ${language} voice on this device`;
+    }, 1200);
+  }
+}
+
+// ---------- emergency mode ----------
+async function showEmergency() {
+  const language = $("#language").value;
+  const country = $("#country").value || "OTHER";
+  const out = $("#result");
+  out.innerHTML = `<p>⏳ Loading emergency steps…</p>`;
+  out.classList.remove("hidden");
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+  try {
+    const r = await fetch(`/api/emergency?language=${encodeURIComponent(language)}&country=${encodeURIComponent(country)}`);
+    const d = await r.json();
+    const steps = d.steps.map((s) => `<li><strong>${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join("");
+    out.innerHTML = `
+      <div class="verdict dangerous"><div class="icon">🚨</div><div><h2>Act now — step by step</h2>
+        <div class="type">You are not alone. Follow these steps in order.</div></div></div>
+      <h3>📞 Call first (${esc(d.helplines.name)})</h3><div class="help">${helpHtml(d.helplines)}</div>
+      <h3>✅ What to do</h3><ol class="flags steps">${steps}</ol>
+      <div class="row">
+        <button class="secondary" id="listen">🔊 Listen</button>
+        <button class="secondary" id="again">↺ Back</button>
+      </div>`;
+    const spoken = d.steps.map((s, i) => `${i + 1}. ${s.title}. ${s.text}`).join(" ");
+    $("#listen").onclick = (e) => speak(spoken, d.translated ? language : "English", e.currentTarget);
+    $("#again").onclick = () => { synth?.cancel(); out.classList.add("hidden"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  } catch {
+    out.innerHTML = `<p class="error">⚠️ Could not load the steps. Call your bank and your national cybercrime helpline now.</p>`;
+  }
+}
+$("#emergency").addEventListener("click", showEmergency);
+
+function helpHtml(helplines) {
+  return (helplines?.items || [])
     .map((h) =>
       h.href
         ? `<div>${esc(h.label)}: <a href="${esc(h.href)}" target="_blank" rel="noopener">${esc(h.value)}</a></div>`
         : `<div>${esc(h.label)} — ${esc(h.value)}</div>`
     )
     .join("");
+}
+
+function render(d, language = "English") {
+  const L = LEVEL[d.risk_level] || LEVEL.suspicious;
+  const flags = (d.red_flags || [])
+    .map((f) => `<li><strong>${esc(f.signal)}</strong><span>${esc(f.explanation)}</span></li>`)
+    .join("");
+  const actions = (d.actions || []).map((a) => `<li>${esc(a)}</li>`).join("");
+  const help = helpHtml(d.helplines);
 
   const out = $("#result");
   out.innerHTML = `
@@ -185,15 +278,26 @@ function render(d) {
     ${help ? `<h3>📞 Report it (${esc(d.helplines.name)})</h3><div class="help">${help}</div>` : ""}
     ${d.transcript ? `<h3>📝 What we read / heard</h3><div class="transcript">${esc(d.transcript)}</div>` : ""}
     <div class="row">
+      <button class="secondary" id="listen">🔊 Listen</button>
       <button class="secondary" id="share">📤 Warn family & friends</button>
       <button class="secondary" id="again">↺ Check another</button>
     </div>
+    ${d.risk_level !== "safe" ? `<button class="danger-btn" id="emergency2">🚨 I already paid or shared my details</button>` : ""}
     <div class="mode">${d.mode === "gemini" ? "Analysed by Google Gemini" : "Offline checker (rule-based)"}${d.notice ? " · " + esc(d.notice) : ""}</div>
   `;
   out.classList.remove("hidden");
   out.scrollIntoView({ behavior: "smooth", block: "start" });
 
+  const spoken = [
+    `${L.title}. ${d.summary}`,
+    ...(d.red_flags || []).map((f) => f.explanation),
+    ...(d.actions || []),
+  ].join(" ");
+  $("#listen").onclick = (e) => speak(spoken, language, e.currentTarget);
+  if ($("#emergency2")) $("#emergency2").onclick = () => { synth?.cancel(); showEmergency(); };
+
   $("#again").onclick = () => {
+    synth?.cancel();
     out.classList.add("hidden");
     $("#text").value = "";
     window.scrollTo({ top: 0, behavior: "smooth" });

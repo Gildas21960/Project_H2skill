@@ -7,6 +7,7 @@ import time
 
 from .heuristics import analyze_offline
 from .prompts import RESPONSE_SCHEMA, SYSTEM_PROMPT, USER_TEMPLATE
+from .ratelimit import ai_budget_available
 
 log = logging.getLogger("scamshield")
 
@@ -66,6 +67,10 @@ def analyze(
     client = _client()
     if client is None:
         return analyze_offline(text)
+    if not ai_budget_available():
+        result = analyze_offline(text)
+        result["notice"] = "Daily AI budget reached, offline checker used."
+        return result
 
     from google.genai import types
 

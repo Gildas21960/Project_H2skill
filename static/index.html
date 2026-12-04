@@ -6,6 +6,9 @@
   <title>ScamShield — Is this message a scam?</title>
   <meta name="description" content="Paste a message, upload a screenshot or record a voice note. ScamShield tells you in your language if it's a scam, why, and what to do." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#3b5bdb" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -77,6 +80,8 @@
 
       <button id="analyze" class="primary">Check this message</button>
       <p class="privacy">🔒 We don't store your messages. Never share OTPs or passwords — even here.</p>
+      <button id="emergency" class="danger-btn">🚨 I already paid or shared my details — what do I do?</button>
+      <button id="install" class="secondary hidden">📲 Install ScamShield on this phone</button>
     </section>
 
     <section id="result" class="card result hidden" aria-live="polite"></section>

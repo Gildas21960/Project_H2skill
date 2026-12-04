@@ -45,6 +45,11 @@ They choose the language for the answer (20 languages, including Hindi, Bengali,
 - 2–4 concrete next steps ("Do not share the OTP", "Call your bank using the number on your card")
 - Official reporting channels for the user's country (India: 1930, cybercrime.gov.in, Sanchar Saathi)
 - A "Warn family & friends" button to share the warning on WhatsApp
+- A **🔊 Listen** button that reads the answer aloud in their language, for elderly and low-literacy users
+
+**Before AND after the scam.** If the user already paid or shared a code, the **🚨 "I already paid or shared my details"** button gives clear emergency steps: stop contact, call the bank, report fast (India: 1930), secure the phone, keep evidence, beware of "recovery" scams. The steps are reviewed text, pre-translated into 20 languages, and can be read aloud.
+
+**Works like a real app.** ScamShield can be installed on the home screen (PWA). On Android, a suspicious SMS or WhatsApp message can be shared straight to ScamShield in two taps.
 
 ## How we used prompt engineering and Generative AI
 
@@ -59,7 +64,8 @@ They choose the language for the answer (20 languages, including Hindi, Bengali,
 
 - Automatic fallback across several Gemini models: busy or retired models are skipped and put on a short cooldown.
 - If the AI service is unreachable, an offline rule-based checker still answers, and the answer is clearly labelled as offline.
-- 8 automated tests, including an injection test case and model-output validation.
+- Abuse protection: a per-visitor rate limit and a daily AI budget, so the free quota can't be drained during judging.
+- 14 automated tests, including an injection test case, model-output validation and rate limiting.
 
 ## Tech stack
 
@@ -69,7 +75,8 @@ Google Gemini (google-genai SDK, multimodal + JSON schema) · Python · FastAPI 
 
 - **Who it helps:** anyone with a phone, especially elderly people, rural and first-time internet users, and non-English speakers.
 - **Why it matters:** the critical moment is the few minutes before someone acts. ScamShield gives an answer in seconds, in their language, with a clear next step.
-- **Scale:** it's a web app, so there is nothing to install. It works on any phone browser and can be shared as a link.
+- **Scale:** it's a web app, so nothing has to be installed from a store. It works on any phone browser, can be shared as a link, or added to the home screen.
+- **Inclusive:** answers can be read aloud, in 20 languages.
 - **Privacy:** messages are analysed and discarded. Nothing is stored. The app never asks for OTPs, PINs or passwords.
 
 ## What's next

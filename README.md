@@ -106,3 +106,4 @@ Made by **Scoth SOTOHOU**.
 The `samples/` folder has ready-made inputs for a quick demo:
 - `electricity_scam.png`: a WhatsApp-style "electricity disconnection" scam (Screenshot tab)
 - `fake_bank_call.wav`: a fake "bank fraud department" call asking for an OTP (Voice tab, or upload)
+- `task_scam_conversation.png`: a full WhatsApp conversation of a "task scam" (small payout first, then a deposit request)

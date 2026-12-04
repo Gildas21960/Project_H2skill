@@ -59,7 +59,9 @@ def get_steps(language: str, client_factory, models: list[str]) -> tuple[list[di
     prompt = (
         f"Translate the JSON below into {language}. Use very simple words for a non-technical elderly reader. "
         "Keep the same structure and number of items. Translate only, do not add or remove advice. "
-        "Keep numbers, app names and website names unchanged.\n\n" + json.dumps(STEPS, ensure_ascii=False)
+        "Keep numbers, app names and website names unchanged. "
+        "Write correct, natural text in the language's own script, with all accents, apostrophes "
+        "and punctuation (for example French: \"n'envoyez\", \"arrêtez\").\n\n" + json.dumps(STEPS, ensure_ascii=False)
     )
     schema = {
         "type": "ARRAY",

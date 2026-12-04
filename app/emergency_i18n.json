@@ -1,0 +1,572 @@
+{
+ "french": [
+  {
+   "title": "Arrêtez tout contact immédiatement",
+   "text": "Ne répondez pas, n'envoyez plus d'argent et ne donnez plus aucun code, même si l'on vous promet un remboursement."
+  },
+  {
+   "title": "Appelez immédiatement votre banque ou votre service d'argent mobile",
+   "text": "Demandez-leur de bloquer votre carte ou votre compte et d'arrêter le paiement. Les premières heures sont les plus importantes."
+  },
+  {
+   "title": "Signalez l'arnaque",
+   "text": "Utilisez le numéro d'aide officiel ci-dessous. En Inde, appelez le 1930 le plus vite possible : un signalement rapide donne plus de chances de bloquer l'argent."
+  },
+  {
+   "title": "Sécurisez votre téléphone et vos comptes",
+   "text": "Changez vos mots de passe et vos codes secrets. Si on vous a fait installer une application comme AnyDesk ou TeamViewer, supprimez-la."
+  },
+  {
+   "title": "Gardez les preuves",
+   "text": "Enregistrez les photos d'écran, les numéros de téléphone, les liens et les numéros de transaction. Ne supprimez pas les messages."
+  },
+  {
+   "title": "Méfiez-vous des offres de récupération d'argent",
+   "text": "Toute personne qui vous demande de payer pour vous rendre votre argent est aussi un arnaqueur."
+  },
+  {
+   "title": "Parlez-en à une personne de confiance",
+   "text": "Ce n'est pas votre faute. Les arnaqueurs sont des professionnels. En parler à votre famille permet aussi de la protéger."
+  }
+ ],
+ "arabic": [
+  {
+   "title": "أوقف كل تواصل الآن",
+   "text": "لا ترد عليهم، ولا ترسل المزيد من المال، ولا تشارك أي رموز أخرى، حتى لو وعدوك بإعادة أموالك."
+  },
+  {
+   "title": "اتصل ببنكك أو بمزود محفظة الهاتف فوراً",
+   "text": "اطلب منهم إيقاف بطاقتك أو حسابك وإلغاء عملية الدفع. الساعات الأولى هي الأهم."
+  },
+  {
+   "title": "أبلغ عن الاحتيال",
+   "text": "استخدم رقم المساعدة الرسمي أدناه. في الهند، اتصل بالرقم 1930 بأسرع ما يمكن: الإبلاغ السريع يزيد من فرصة تجميد المال."
+  },
+  {
+   "title": "احمِ هاتفك وحساباتك",
+   "text": "غيّر كلمات السر والأرقام السرية. إذا جعلوك تثبت تطبيقاً مثل AnyDesk أو TeamViewer، قم بحذفه."
+  },
+  {
+   "title": "احتفظ بالأدلة",
+   "text": "احفظ صور الشاشة، وأرقام الهواتف، والروابط، وأرقام المعاملات. لا تحذف الرسائل."
+  },
+  {
+   "title": "احذر من عروض \"استرجاع الأموال\"",
+   "text": "أي شخص يطلب منك رسوماً لإعادة أموالك هو محتال أيضاً."
+  },
+  {
+   "title": "تحدث مع شخص تثق به",
+   "text": "هذا ليس خطأك. المحتالون محترفون. إخبار عائلتك يساعد على حمايتهم أيضاً."
+  }
+ ],
+ "bengali": [
+  {
+   "title": "এখনই সব যোগাযোগ বন্ধ করুন",
+   "text": "কোনো উত্তর দেবেন না, আর টাকা পাঠাবেন না এবং কোনো কোড শেয়ার করবেন না, এমনকি তারা টাকা ফেরত দেওয়ার প্রতিশ্রুতি দিলেও না।"
+  },
+  {
+   "title": "অবিলম্বে আপনার ব্যাংক বা মোবাইল-মানি সংস্থাকে ফোন করুন",
+   "text": "তাদের আপনার কার্ড বা অ্যাকাউন্ট বন্ধ করতে বলুন এবং টাকা পাঠানো আটকাতে বলুন। প্রথম কয়েক ঘণ্টা সবচেয়ে জরুরি।"
+  },
+  {
+   "title": "জালিয়াতির বিষয়ে অভিযোগ জানান",
+   "text": "নিচের অফিশিয়াল হেল্পলাইন নম্বরটি ব্যবহার করুন। ভারতে যত তাড়াতাড়ি সম্ভব 1930 নম্বরে ফোন করুন: দ্রুত অভিযোগ জানালে টাকা আটকে রাখার সুযোগ বেশি থাকে।"
+  },
+  {
+   "title": "আপনার ফোন ও অ্যাকাউন্ট নিরাপদ করুন",
+   "text": "আপনার পাসওয়ার্ড ও PIN বদলে ফেলুন। তারা যদি আপনাকে AnyDesk বা TeamViewer-এর মতো কোনো অ্যাপ নামাতে বলে থাকে, তবে তা uninstall করে দিন।"
+  },
+  {
+   "title": "সব প্রমাণ গুছিয়ে রাখুন",
+   "text": "স্ক্রিনশট, ফোন নম্বর, লিংক এবং লেনদেনের আইডি (transaction ID) জমিয়ে রাখুন। মেসেজগুলো মুছে ফেলবেন না।"
+  },
+  {
+   "title": "'টাকা ফেরত দেওয়ার' প্রস্তাব থেকে সাবধান থাকুন",
+   "text": "আপনার টাকা ফেরত পাইয়ে দেওয়ার নাম করে যে কেউ টাকা বা ফি চাইলেই বুঝবেন সে-ও একজন প্রতারক।"
+  },
+  {
+   "title": "আপনার ভরসার মানুষের সাথে কথা বলুন",
+   "text": "এতে আপনার কোনো দোষ নেই। প্রতারকেরা এসব কাজে খুব পটু। পরিবারকে জানালে তারাও সচেতন ও সুরক্ষিত থাকবে।"
+  }
+ ],
+ "chinese": [
+  {
+   "title": "立刻停止联系",
+   "text": "不要回复对方，不要再转钱，也不要再给对方发送任何验证码，哪怕他们承诺会退钱给你。"
+  },
+  {
+   "title": "马上给银行或手机支付平台打电话",
+   "text": "请他们冻结你的银行卡或账号，并阻止或追回这笔付款。刚发生的前几个小时最关键。"
+  },
+  {
+   "title": "赶快报警或举报",
+   "text": "请使用下面的官方求助热线。如果在印度，请尽快拨打 1930：举报越快，越有可能冻结被骗的钱。"
+  },
+  {
+   "title": "保护好你的手机和账号",
+   "text": "修改你的密码和支付密码。如果他们之前让你安装过 AnyDesk 或 TeamViewer 等软件，请立刻卸载。"
+  },
+  {
+   "title": "保存好证据",
+   "text": "把聊天截图、电话号码、网址链接和转账单号都留好。千万不要删除短信和聊天记录。"
+  },
+  {
+   "title": "提防“帮你要回钱”的人",
+   "text": "任何声称只要交钱就能帮你把钱要回来的人，全都是骗子。"
+  },
+  {
+   "title": "跟你信任的人说说",
+   "text": "这不是你的错，骗子都是极其专业的。告诉家人也能保护他们不受骗。"
+  }
+ ],
+ "gujarati": [
+  {
+   "title": "હમણાં જ સંપર્ક બંધ કરો",
+   "text": "જવાબ ન આપો, વધારે પૈસા ન મોકલો અને હવે કોઈ પણ કોડ પણ ન આપો, ભલે તેઓ પૈસા પાછા આપવાનું કહેતા હોય."
+  },
+  {
+   "title": "તમારી બેંક અથવા મોબાઇલ-મની કંપનીને તરત જ કોલ કરો",
+   "text": "તેમને તમારું કાર્ડ કે ખાતું બ્લોક કરવા અને પૈસાની ચુકવણી અટકાવવા માટે કહો. શરૂઆતના કલાકો સૌથી મહત્વના હોય છે."
+  },
+  {
+   "title": "છેતરપિંડીની જાણ કરો",
+   "text": "નીચે આપેલી સરકારી હેલ્પલાઈનનો ઉપયોગ કરો. ભારતમાં, બની શકે એટલું ઝડપથી 1930 પર કોલ કરો: જલ્દી જાણ કરવાથી પૈસા અટકી જવાની શક્યતા વધુ છે."
+  },
+  {
+   "title": "તમારો ફોન અને એકાઉન્ટ સુરક્ષિત કરો",
+   "text": "તમારા પાસવર્ડ અને PIN બદલી નાખો. જો તેમણે તમારી પાસે AnyDesk કે TeamViewer જેવી એપ ચાલુ કરાવી હોય, તો તેને કાઢી નાખો."
+  },
+  {
+   "title": "પુરાવા સાચવી રાખો",
+   "text": "સ્ક્રીનશોટ, ફોન નંબર, લિંક અને ટ્રાન્ઝેક્શન આઈડી સાચવી રાખો. મેસેજ ડીલીટ ન કરો."
+  },
+  {
+   "title": "'પૈસા પાછા અપાવવાની' લાલચથી સાવધાન રહો",
+   "text": "જે કોઈ તમારા પૈસા પાછા મેળવી આપવા માટે ફી કે પૈસા માગે, તે પણ એક ઠગ જ છે."
+  },
+  {
+   "title": "તમારા વિશ્વાસુ માણસ સાથે વાત કરો",
+   "text": "આમાં તમારો કોઈ વાંક નથી. છેતરપિંડી કરનારાઓ ખૂબ ચાલક હોય છે. પરિવારને જણાવવાથી તેઓ પણ સુરક્ષિત રહેશે."
+  }
+ ],
+ "hausa": [
+  {
+   "title": "Dakatar da duk wata magana da su yanzu",
+   "text": "Kada ka amsa musu, kada ka sake tura kuɗi, kuma kada ka sake ba su wata lambar sirri, ko da sun yi alkawarin dawo da kuɗin."
+  },
+  {
+   "title": "Kira bankinka ko kamfanin kuɗin waya nan take",
+   "text": "Roƙe su su kulle katin kuɗinka ko asusunka kuma su dakatar da tura kuɗin. Sa'o'i na farko sune mafi muhimmanci."
+  },
+  {
+   "title": "Kai ƙarar wannan yaudara",
+   "text": "Yi amfani da lambar taimako ta hukuma da ke ƙasa. A ƙasar India, kira 1930 maza-maza: kai ƙara da wuri yana taimakawa wajen kare kuɗin."
+  },
+  {
+   "title": "Kare wayarka da asusunka",
+   "text": "Sauya lambobin sirri da kalmomin shiga. Idan sun sa ka sauke manhaja kamar AnyDesk ko TeamViewer, goge ta daga wayarka."
+  },
+  {
+   "title": "Ajiye shaidar abin da ya faru",
+   "text": "Ajiye hoton allo, lambobin waya, hanyoyin sadarwa da lambobin tura kuɗi. Kada ka goge saƙonnin."
+  },
+  {
+   "title": "Yi hankali da masu alkawarin dawo da kuɗi",
+   "text": "Duk mutumin da ya tambaye ka kuɗi wai don ya dawo maka da kuɗinka, shi ma mai yaudara ne."
+  },
+  {
+   "title": "Yi magana da wanda ka aminta da shi",
+   "text": "Wannan ba laifinka ba ne. Masu yaudara ƙwararru ne. Fada wa 'yan uwa yana kare su ma."
+  }
+ ],
+ "hindi": [
+  {
+   "title": "तुरंत सब संपर्क बंद करें",
+   "text": "कोई जवाब न दें, और पैसे न भेजें और कोई भी कोड किसी को न बताएं, भले ही वे पैसे वापस देने का वादा करें।"
+  },
+  {
+   "title": "तुरंत अपने बैंक या मोबाइल-मनी कंपनी को फोन करें",
+   "text": "उनसे अपना कार्ड या खाता बंद करने को कहें और पैसों का लेनदेन रुकवाएं। शुरुआती कुछ घंटे बहुत जरूरी होते हैं।"
+  },
+  {
+   "title": "इस ठगी की शिकायत करें",
+   "text": "नीचे दी गई हेल्पलाइन का इस्तेमाल करें। भारत में जितनी जल्दी हो सके 1930 पर कॉल करें: जितनी जल्दी शिकायत करेंगे, पैसे रुकने की संभावना उतनी ज्यादा होगी।"
+  },
+  {
+   "title": "अपना फोन और अकाउंट सुरक्षित करें",
+   "text": "अपने पासवर्ड और PIN बदल लें। अगर उन्होंने आपसे AnyDesk या TeamViewer जैसा कोई ऐप डाउनलोड करवाया है, तो उसे तुरंत हटा (uninstall) दें।"
+  },
+  {
+   "title": "सारे सबूत संभाल कर रखें",
+   "text": "स्क्रीनशॉट, फोन नंबर, लिंक और ट्रांजेक्शन आईडी संभाल कर रखें। मैसेज डिलीट न करें।"
+  },
+  {
+   "title": "'पैसे वापस दिलाने' के दावों से सावधान रहें",
+   "text": "जो भी आपसे पैसे वापस कराने के नाम पर फीस मांगे, वह भी एक ठग ही है।"
+  },
+  {
+   "title": "किसी भरोसेमंद व्यक्ति से बात करें",
+   "text": "इसमें आपकी कोई गलती नहीं है। ये ठग बहुत चालाक होते हैं। परिवार को बताने से वे भी सावधान रहेंगे।"
+  }
+ ],
+ "indonesian": [
+  {
+   "title": "Putus semua komunikasi sekarang",
+   "text": "Jangan balas pesan, jangan kirim uang lagi, dan jangan berikan kode apa pun lagi, meskipun mereka berjanji mengembalikan uang Anda."
+  },
+  {
+   "title": "Segera telepon bank atau penyedia uang elektronik Anda",
+   "text": "Minta mereka memblokir kartu atau akun Anda serta menghentikan atau membatalkan pembayaran. Beberapa jam pertama adalah yang paling penting."
+  },
+  {
+   "title": "Laporkan penipuan ini",
+   "text": "Gunakan nomor telepon bantuan resmi di bawah ini. Di India, telepon 1930 secepat mungkin: laporan yang cepat memiliki peluang lebih besar untuk menahan uang Anda."
+  },
+  {
+   "title": "Amankan HP dan akun Anda",
+   "text": "Ubah kata sandi dan PIN Anda. Jika mereka meminta Anda memasang aplikasi seperti AnyDesk atau TeamViewer, segera hapus aplikasi tersebut."
+  },
+  {
+   "title": "Simpan semua bukti",
+   "text": "Simpan foto layar (screenshot), nomor telepon, tautan, dan ID transaksi. Jangan hapus pesan-pesan tersebut."
+  },
+  {
+   "title": "Hati-hati dengan tawaran 'pengembalian uang'",
+   "text": "Siapa pun yang meminta bayaran untuk mengembalikan uang Anda juga adalah penipu."
+  },
+  {
+   "title": "Bicaralah dengan orang yang Anda percayai",
+   "text": "Ini bukan kesalahan Anda. Penipu adalah orang yang profesional. Memberi tahu keluarga juga dapat melindungi mereka."
+  }
+ ],
+ "kannada": [
+  {
+   "title": "ಈಗಲೇ ಎಲ್ಲಾ ಸಂಪರ್ಕವನ್ನು ನಿಲ್ಲಿಸಿ",
+   "text": "ಅವರು ಹಣ ಹಿಂತಿರುಗಿಸುತ್ತೇವೆ ಎಂದು ಹೇಳಿದರೂ, ಯಾವುದೇ ಮರು-ಉತ್ತರ ನೀಡಬೇಡಿ, ಇನ್ನು ಹೆಚ್ಚು ಹಣ ಕಳುಹಿಸಬೇಡಿ ಮತ್ತು ಯಾವುದೇ ಕೋಡ್‌ಗಳನ್ನು ಶೇರ್ ಮಾಡಬೇಡಿ."
+  },
+  {
+   "title": "ತಕ್ಷಣ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಅಥವಾ ಮೊಬೈಲ್ ಮನಿ ಸೇವೆಗೆ ಕರೆ ಮಾಡಿ",
+   "text": "ನಿಮ್ಮ ಕಾರ್ಡ್ ಅಥವಾ ಖಾತೆಯನ್ನು ಬಂದ್ (ಬ್ಲಾಕ್) ಮಾಡಲು ಮತ್ತು ಪಾವತಿಯನ್ನು ತಡೆಯಲು ಅವರಿಗೆ ತಿಳಿಸಿ. ಮೊದಲ ಕೆಲವು ಗಂಟೆಗಳು ಬಹಳ ಮುಖ್ಯ."
+  },
+  {
+   "title": "ಈ ವಂಚನೆಯ ಬಗ್ಗೆ ದೂರು ನೀಡಿ",
+   "text": "ಕೆಳಗೆ ನೀಡಲಾದ ಅಧಿಕೃತ ಹೆಲ್ಪ್‌ಲೈನ್ ಬಳಸಿ. ಭಾರತದಲ್ಲಿ, ಆದಷ್ಟು ಬೇಗ 1930 ಗೆ ಕರೆ ಮಾಡಿ: ಬೇಗ ದೂರು ನೀಡಿದರೆ ಹಣವನ್ನು ತಡೆಯಲು ಹೆಚ್ಚಿನ ಅವಕಾಶವಿರುತ್ತದೆ."
+  },
+  {
+   "title": "ನಿಮ್ಮ ಫೋನ್ ಮತ್ತು ಖಾತೆಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಿ",
+   "text": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಮತ್ತು ಪಿನ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ. ಅವರು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ AnyDesk ಅಥವಾ TeamViewer ನಂತಹ ಆಪ್ ಹಾಕಿಸಿದ್ದರೆ, ಅದನ್ನು ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ."
+  },
+  {
+   "title": "ಸಾಕ್ಷ್ಯಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಿ",
+   "text": "ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು, ಫೋನ್ ನಂಬರ್‌ಗಳು, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ಟ್ರಾನ್ಸಾಕ್ಷನ್ ಐಡಿಗಳನ್ನು (transaction IDs) ಸೇವ್ ಮಾಡಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ಮೆಸೇಜ್‌ಗಳನ್ನು ಡಿಲೀಟ್ ಮಾಡಬೇಡಿ."
+  },
+  {
+   "title": "'ಹಣ ವಾಪಸ್ ಕೊಡಿಸುತ್ತೇವೆ' ಎನ್ನುವವರಿಂದ ಎಚ್ಚರ",
+   "text": "ನಿಮ್ಮ ಕಳೆದುಹೋದ ಹಣವನ್ನು ವಾಪಸ್ ಕೊಡಿಸಲು ಹಣ ಅಥವಾ ಫೀಸ್ ಕೇಳುವ ಪ್ರತಿಯೊಬ್ಬರೂ ವಂಚಕರೇ ಆಗಿರುತ್ತಾರೆ."
+  },
+  {
+   "title": "ನಿಮಗೆ ನಂಬಿಕೆಯಿರುವ ಯಾರೊಂದಿಗಾದರೂ ಮಾತನಾಡಿ",
+   "text": "ಇಲ್ಲಿ ನಿಮ್ಮದೇನೂ ತಪ್ಪಿಲ್ಲ. ವಂಚಕರು ಬಹಳ ಚಾಣಾಕ್ಷರು. ಮನೆಯವರಿಗೆ ಈ ವಿಷಯ ತಿಳಿಸುವುದರಿಂದ ಅವರಿಗೂ ರಕ್ಷಣೆ ಸಿಗುತ್ತದೆ."
+  }
+ ],
+ "malayalam": [
+  {
+   "title": "ഇപ്പോൾ തന്നെ എല്ലാ ബന്ധവും നിർത്തുക",
+   "text": "മറുപടി അയക്കരുത്, കൂടുതൽ പണം അയക്കരുത്, പണം തിരികെ തരാമെന്ന് പറഞ്ഞാലും ഒരു കോഡും കൊടുക്കരുത്."
+  },
+  {
+   "title": "ഉടൻ തന്നെ ബാങ്കിനെയോ പണം അയച്ച ആപ്പിനെയോ വിളിക്കുക",
+   "text": "നിങ്ങളുടെ കാർഡോ അക്കൗണ്ടോ ബ്ലോക്ക് ചെയ്യാനും പണം തടയാനും അവരോട് പറയുക. ആദ്യത്തെ കുറച്ച് മണിക്കൂറുകൾ വളരെ പ്രധാനമാണ്."
+  },
+  {
+   "title": "തട്ടിപ്പിനെക്കുറിച്ച് പരാതി നൽകുക",
+   "text": "ഔദ്യോഗിക ഹെൽപ്പ് ലൈൻ ഉപയോഗിക്കുക. ഇന്ത്യയിൽ എത്രയും വേഗം 1930 എന്ന നമ്പറിലേക്ക് വിളിക്കുക: വേഗത്തിൽ പരാതി നൽകിയാൽ പണം ബ്ലോക്ക് ചെയ്യാൻ കൂടുതൽ സാധ്യതയുണ്ട്."
+  },
+  {
+   "title": "ഫോണും അക്കൗണ്ടുകളും സുരക്ഷിതമാക്കുക",
+   "text": "പാസ്‌വേഡുകളും പിൻ നമ്പറുകളും മാറ്റുക. AnyDesk അല്ലെങ്കിൽ TeamViewer പോലുള്ള ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യിച്ചിട്ടുണ്ടെങ്കിൽ അത് നീക്കം ചെയ്യുക."
+  },
+  {
+   "title": "തെളിവുകൾ സൂക്ഷിക്കുക",
+   "text": "സ്‌ക്രീൻഷോട്ടുകൾ, ഫോൺ നമ്പറുകൾ, ലിങ്കുകൾ, ട്രാൻസാക്ഷൻ വിവരങ്ങൾ എന്നിവ സൂക്ഷിക്കുക. സന്ദേശങ്ങൾ ഡിലീറ്റ് ചെയ്യരുത്."
+  },
+  {
+   "title": "പണം തിരികെ വാഗ്ദാനം ചെയ്യുന്നവരെ സൂക്ഷിക്കുക",
+   "text": "പണം തിരികെ വാങ്ങിത്തരാം എന്ന് പറഞ്ഞ് പണം ചോദിക്കുന്നവരും തട്ടിപ്പുകാരാണ്."
+  },
+  {
+   "title": "വിശ്വാസമുള്ള ആരോടെങ്കിലും സംസാരിക്കുക",
+   "text": "ഇത് നിങ്ങളുടെ തെറ്റല്ല. തട്ടിപ്പുകാർ പ്രൊഫഷണലുകളാണ്. കുടുംബത്തോട് പറയുന്നതിലൂടെ അവരെയും സംരക്ഷിക്കാം."
+  }
+ ],
+ "marathi": [
+  {
+   "title": "आत्ताच सर्व संपर्क थांबवा",
+   "text": "उत्तर देऊ नका, आणखी पैसे पाठवू नका आणि कोणतेही कोड देऊ नका, जरी ते पैसे परत करण्याचे वचन देत असले तरी."
+  },
+  {
+   "title": "लगेच तुमच्या बँकेला किंवा मोबाईल-मनी सेवा देणाऱ्याला फोन करा",
+   "text": "तुमचे कार्ड किंवा खाते ब्लॉक करायला सांगा आणि पैसे थांबवण्यास सांगा. पहिले काही तास खूप महत्त्वाचे असतात."
+  },
+  {
+   "title": "फसवणुकीची तक्रार करा",
+   "text": "खाली दिलेल्या अधिकृत क्रमांकावर फोन करा. भारतात, शक्य तितक्या लवकर 1930 वर फोन करा: लवकर तक्रार केल्यास पैसे गोठण्याची शक्यता जास्त असते."
+  },
+  {
+   "title": "तुमचा फोन आणि खाती सुरक्षित करा",
+   "text": "तुमचे पासवर्ड आणि पिन बदला. जर त्यांनी तुम्हाला AnyDesk किंवा TeamViewer सारखे ॲप इन्स्टॉल करायला लावले असेल, तर ते अनइन्स्टॉल करा."
+  },
+  {
+   "title": "पुरावा जपून ठेवा",
+   "text": "स्क्रीनशॉट, फोन नंबर, लिंक्स आणि व्यवहाराचे नंबर सेव्ह करा. मेसेज डिलीट करू नका."
+  },
+  {
+   "title": "पैसे परत मिळवून देण्याच्या प्रलोभनांपासून सावध राहा",
+   "text": "तुमचे पैसे परत मिळवण्यासाठी फी मागणारी कोणतीही व्यक्ती फसवणूक करणारीच असते."
+  },
+  {
+   "title": "तुमच्या विश्वासातील एखाद्याशी बोला",
+   "text": "यात तुमची चूक नाही. फसवणूक करणारे व्यावसायिक असतात. कुटूंबाला सांगितल्यास त्यांचेही रक्षण होते."
+  }
+ ],
+ "portuguese": [
+  {
+   "title": "Pare tudo agora mesmo",
+   "text": "Não responda, não mande mais dinheiro e não dê mais nenhum código, mesmo que eles prometam devolver o dinheiro."
+  },
+  {
+   "title": "Ligue para o seu banco ou operadora logo",
+   "text": "Peça para eles bloquearem o seu cartão ou conta e para pararem o pagamento. As primeiras horas são muito importantes."
+  },
+  {
+   "title": "Avise sobre o golpe",
+   "text": "Use o número de ajuda oficial abaixo. Na Índia, ligue para 1930 o mais rápido possível: avisar rápido ajuda a congelar o dinheiro."
+  },
+  {
+   "title": "Proteja seu celular e suas contas",
+   "text": "Mude suas senhas e números secretos. Se eles pediram para você baixar um aplicativo como AnyDesk ou TeamViewer, apague ele."
+  },
+  {
+   "title": "Guarde as provas",
+   "text": "Salve fotos da tela, números de telefone, links e recibos. Não apague as mensagens."
+  },
+  {
+   "title": "Cuidado com quem promete pegar seu dinheiro de volta",
+   "text": "Qualquer pessoa que pedir dinheiro para trazer o seu dinheiro de volta também é um golpista."
+  },
+  {
+   "title": "Converse com alguém de confiança",
+   "text": "A culpa não é sua. Os golpistas são profissionais. Contar para a família também protege eles."
+  }
+ ],
+ "punjabi": [
+  {
+   "title": "ਹੁਣੇ ਸਾਰਾ ਸੰਪਰਕ ਬੰਦ ਕਰੋ",
+   "text": "ਕੋਈ ਜਵਾਬ ਨਾ ਦਿਓ, ਹੋਰ ਪੈਸੇ ਨਾ ਭੇਜੋ ਅਤੇ ਕੋਈ ਹੋਰ ਕੋਡ ਸਾਂਝਾ ਨਾ ਕਰੋ, ਭਾਵੇਂ ਉਹ ਪੈਸਾ ਵਾਪਸ ਕਰਨ ਦਾ ਵਾਅਦਾ ਕਰਨ।"
+  },
+  {
+   "title": "ਆਪਣੇ ਬੈਂਕ ਜਾਂ ਮੋਬਾਈਲ-ਮਨੀ ਵਾਲੇ ਨੂੰ ਤੁਰੰਤ ਫ਼ੋਨ ਕਰੋ",
+   "text": "ਉਨ੍ਹਾਂ ਨੂੰ ਆਪਣਾ ਕਾਰਡ ਜਾਂ ਖਾਤਾ ਬੰਦ ਕਰਨ ਅਤੇ ਪੈਸਾ ਰੋਕਣ ਲਈ ਕਹੋ। ਪਹਿਲੇ ਕੁਝ ਘੰਟੇ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੁੰਦੇ ਹਨ।"
+  },
+  {
+   "title": "ਧੋਖਾਧੜੀ ਦੀ ਰਿਪੋਰਟ ਕਰੋ",
+   "text": "ਹੇਠਾਂ ਦਿੱਤੇ ਅਧਿਕਾਰਤ ਨੰਬਰ ਦੀ ਵਰਤੋਂ ਕਰੋ। ਭਾਰਤ ਵਿੱਚ, ਜਿੰਨੀ ਜਲਦੀ ਹੋ ਸਕੇ 1930 'ਤੇ ਫ਼ੋਨ ਕਰੋ: ਜਲਦੀ ਰਿਪੋਰਟ ਕਰਨ ਨਾਲ ਪੈਸੇ ਦੇ ਫ੍ਰੀਜ਼ ਹੋਣ ਦਾ ਮੌਕਾ ਵੱਧ ਜਾਂਦਾ ਹੈ।"
+  },
+  {
+   "title": "ਆਪਣੇ ਫ਼ੋਨ ਅਤੇ ਖਾਤਿਆਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰੋ",
+   "text": "ਆਪਣੇ ਪਾਸਵਰਡ ਅਤੇ PIN ਬਦਲੋ। ਜੇ ਉਨ੍ਹਾਂ ਨੇ ਤੁਹਾਨੂੰ AnyDesk ਜਾਂ TeamViewer ਵਰਗੀ ਕੋਈ ਐਪ ਇੰਸਟਾਲ ਕਰਵਾਈ ਹੈ, ਤਾਂ ਉਸਨੂੰ ਡਿਲੀਟ ਕਰ ਦਿਓ।"
+  },
+  {
+   "title": "ਸਬੂਤ ਸੰਭਾਲ ਕੇ ਰੱਖੋ",
+   "text": "ਸਕ੍ਰੀਨਸ਼ਾਟ, ਫ਼ੋਨ ਨੰਬਰ, ਲਿੰਕ ਅਤੇ ਲੈਣ-ਦੇਣ ਦੀ ਆਈਡੀ ਸੰਭਾਲ ਕੇ ਰੱਖੋ। ਸੁਨੇਹੇ ਡਿਲੀਟ ਨਾ ਕਰੋ।"
+  },
+  {
+   "title": "ਪੈਸੇ ਵਾਪਸ ਦਿਵਾਉਣ ਦੇ ਦਾਅਵਿਆਂ ਤੋਂ ਸਾਵਧਾਨ ਰਹੋ",
+   "text": "ਜਿਹੜਾ ਵੀ ਵਿਅਕਤੀ ਤੁਹਾਡਾ ਪੈਸਾ ਵਾਪਸ ਲਿਆਉਣ ਬਦਲੇ ਫੀਸ ਮੰਗਦਾ ਹੈ, ਉਹ ਵੀ ਠੱਗ ਹੈ।"
+  },
+  {
+   "title": "ਆਪਣੇ ਕਿਸੇ ਭਰੋਸੇਮੰਦ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰੋ",
+   "text": "ਇਹ ਤੁਹਾਡੀ ਗਲਤੀ ਨਹੀਂ ਹੈ। ਠੱগ ਬਹੁਤ ਚਲਾਕ ਹੁੰਦੇ ਹਨ। ਪਰਿਵਾਰ ਨੂੰ ਦੱਸਣ ਨਾਲ ਉਨ੍ਹਾਂ ਦਾ ਵੀ ਬਚਾਅ ਹੁੰਦਾ ਹੈ।"
+  }
+ ],
+ "spanish": [
+  {
+   "title": "Pare todo contacto ahora",
+   "text": "No conteste, no mande más dinero y no dé más códigos, aunque le prometan devolver la plata."
+  },
+  {
+   "title": "Llame a su banco o empresa de dinero móvil ya mismo",
+   "text": "Pida que bloqueen su tarjeta o cuenta y que paren o reclamen el pago. Las primeras horas son las que más importan."
+  },
+  {
+   "title": "Denuncie la estafa",
+   "text": "Use el teléfono oficial de abajo. En India, llame al 1930 lo más rápido posible: avisar pronto ayuda a congelar el dinero."
+  },
+  {
+   "title": "Proteja su teléfono y sus cuentas",
+   "text": "Cambie sus claves y números secretos. Si le hicieron bajar una aplicación como AnyDesk o TeamViewer, bórrela."
+  },
+  {
+   "title": "Guarde las pruebas",
+   "text": "Guarde fotos de la pantalla, números de teléfono, enlaces y datos de la plata que mandó. No borre los mensajes."
+  },
+  {
+   "title": "Cuidado con las ofertas para recuperar el dinero",
+   "text": "Cualquiera que le pida dinero para devolverle lo que perdió también es un estafador."
+  },
+  {
+   "title": "Hable con alguien de confianza",
+   "text": "No es su culpa. Los estafadores son expertos. Contarle a su familia también los protege a ellos."
+  }
+ ],
+ "swahili": [
+  {
+   "title": "Acha kuongea nao sasa hivi",
+   "text": "Usijibu, usitume tena pesa na usiwape namba yoyote ya siri, hata kama wakiahidi kukurejeshea pesa zako."
+  },
+  {
+   "title": "Piga simu benki yako au kwa mtoa huduma ya pesa za simu haraka",
+   "text": "Waombe wazuie kadi yako au akaunti yako na wasimamishe malipo hayo. Masaa ya kwanza ndiyo ya muhimu sana."
+  },
+  {
+   "title": "Ripoti wizi huo",
+   "text": "Tumia namba rasmi ya usaidizi hapa chini. Nchini India, piga simu 1930 haraka iwezekanavyo: kutoa taarifa mapema kunasaidia kuzuia pesa zisitolewe."
+  },
+  {
+   "title": "Linda simu yako na akaunti zako",
+   "text": "Badilisha namba zilizosiri na PIN zako. Ikiwa walikufanya uweke programu kama AnyDesk au TeamViewer kwenye simu yako, ifute."
+  },
+  {
+   "title": "Weka ushahidi",
+   "text": "Hifadhi picha za skrini ya simu yako, namba za simu, viungo na namba za muamala. Usifute jumbe hizo."
+  },
+  {
+   "title": "Jihadhari na wanaoahidi kukurudishia pesa",
+   "text": "Mtu yeyote anayeomba malipo ili akurudishia pesa zako naye ni tapeli."
+  },
+  {
+   "title": "Ongea na mtu unayemwamini",
+   "text": "Hili sio kosa lako. Watapeli ni wataalamu wa kudanganya. Kuwaambia ndugu kunawasaidia wao pia kujilinda."
+  }
+ ],
+ "tamil": [
+  {
+   "title": "உடனடியாக தொடர்பை நிறுத்துங்கள்",
+   "text": "பதில் அளிக்காதீர்கள், பணம் அனுப்பாதீர்கள் மற்றும் குறியீடுகளை பகிராதீர்கள், அவர்கள் பணம் திருப்பித் தருவதாகக் கூறினாலும் சரி."
+  },
+  {
+   "title": "உடனே உங்கள் வங்கியை அழையுங்கள்",
+   "text": "உங்கள் கார்டு அல்லது கணக்கை முடக்கச் சொல்லுங்கள். முதல் சில மணிநேரங்கள் மிகவும் முக்கியம்."
+  },
+  {
+   "title": "மோசடி குறித்து புகார்ளியுங்கள்",
+   "text": "இந்தியாவுக்கான உதவி எண் 1930 இல் உடனே அழையுங்கள்: வேகமாக புகார் அளித்தால் பணத்தை மீட்க வாய்ப்பு அதிகம்."
+  },
+  {
+   "title": "உங்கள் தொலைபேசி மற்றும் கணக்குகளைப் பாதுகாக்கவும்",
+   "text": "உங்கள் கடவுச்சொற்களை மாற்றவும். AnyDesk அல்லது TeamViewer போன்ற செயலியை அவர்கள் பதிவிறக்கம் செய்யச் சொன்னால், அதை நீக்கிவிடுங்கள்."
+  },
+  {
+   "title": "சான்றுகளை வைத்திருங்கள்",
+   "text": "திரைப்படங்களை (screenshots), தொலைபேசி எண்களை மற்றும் பரிவர்த்தனை விவரங்களைச் சேமிக்கவும். செய்திகளை அழிக்க வேண்டாம்."
+  },
+  {
+   "title": "மீட்பு சலுகைகளைக் குறித்து எச்சரிக்கையாக இருங்கள்",
+   "text": "உங்கள் பணத்தைத் திரும்பப் பெறக் கட்டணம் கேட்கும் எவரும் மோசடி செய்பவரே."
+  },
+  {
+   "title": "நீங்கள் நம்பும் ஒருவரிடம் பேசுங்கள்",
+   "text": "இது உங்கள் தவறு அல்ல. மோசடி செய்பவர்கள் வல்லுநர்கள். குடும்பத்தினரிடம் கூறுவது அவர்களையும் பாதுகாக்கும்."
+  }
+ ],
+ "telugu": [
+  {
+   "title": "ఇప్పుడే అందరితోనూ మాట్లాడటం ఆపేయండి",
+   "text": "తిరిగి బదులివ్వవద్దు, ఇకపై డబ్బు పంపవద్దు మరియు ఎలాంటి కోడ్‌లను ఇవ్వవద్దు, వారు మీకు డబ్బు తిరిగి ఇస్తామని వాగ్దానం చేసినా సరే."
+  },
+  {
+   "title": "వెంటనే మీ బ్యాంకుకు లేదా మొబైల్ మనీ కంపెనీకి ఫోన్ చేయండి",
+   "text": "మీ కార్డును లేదా ఖాతాను నిలిపివేయమని మరియు ఆ డబ్బు లావాదేవీని ఆపమని అడగండి. మొదట వచ్చే కొన్ని గంటలు చాలా ముఖ్యం."
+  },
+  {
+   "title": "ఈ మోసాన్ని ఫిర్యాదు చేయండి",
+   "text": "క్రింద ఉన్న అధికారిక నంబర్‌కు ఫోన్ చేయండి. భారతదేశంలో, వీలైనంత త్వరగా 1930కి ఫోన్ చేయండి: త్వరగా ఫిర్యాదు చేస్తే డబ్బు ఆగే అవకాశం ఎక్కువగా ఉంటుంది."
+  },
+  {
+   "title": "మీ ఫోన్‌ను మరియు ఖాతాలను భద్రపరుచుకోండి",
+   "text": "మీ పాస్‌వర్డ్‌లను మరియు పిన్‌లను మార్చండి. ఒకవేళ మోసగాళ్ళు మీ ఫోన్‌లో AnyDesk లేదా TeamViewer వంటి యాప్‌లను వేయిస్తే, వాటిని వెంటనే తొలగించండి (అన్‌ఇన్‌స్టాల్ చేయండి)."
+  },
+  {
+   "title": "ఆధారాలను భద్రంగా ఉంచుకోండి",
+   "text": "స్క్రీన్‌షాట్లు, ఫోన్ నంబర్లు, లింకులు మరియు లావాదేవీల నంబర్లను భద్రపరుచుకోండి. ఆ సందేశాలను (మెసేజ్‌లను) తొలగించవద్దు."
+  },
+  {
+   "title": "డబ్బు తిరిగి ఇస్తామనే మోసాలను నమ్మవద్దు",
+   "text": "మీ పోగొట్టుకున్న డబ్బును తిరిగి ఇస్తామని చెప్పి డబ్బు అడిగే వారెవరైనా మోసగాళ్లే."
+  },
+  {
+   "title": "మీకు నమ్మకమైనవారితో మాట్లాడండి",
+   "text": "ఇది మీ తప్పు కాదు. మోసగాళ్ళు నైపుణ్యం ఉన్నవారు. మీ కుటుంబ సభ్యులతో చెబితే అది వారికి కూడా రక్షణగా ఉంటుంది."
+  }
+ ],
+ "urdu": [
+  {
+   "title": "ابھی سب سے رابطہ ختم کر دیں",
+   "text": "کوئی جواب نہ دیں، مزید پیسے نہ بھیجیں اور کوئی بھی کوڈ اب اور نہ بتائیں، چاہے وہ پیسے واپس کرنے کا وعدہ ہی کیوں نہ کریں۔"
+  },
+  {
+   "title": "فوراً اپنے بینک یا موبائل والے سے فون پر بات کریں",
+   "text": "ان سے کہیں کہ آپ کا کارڈ یا کھاتا بند کر دیں اور پیسے روکنے کی کوشش کریں۔ پہلے کچھ گھنٹے بہت اہم ہوتے ہیں۔"
+  },
+  {
+   "title": "فریب کی اطلاع دیں",
+   "text": "نیچے دیے گئے نمبر پر فون کریں۔ بھارت میں، جتنی جلدی ہو سکے 1930 پر فون کریں: جلدی بتانے سے پیسے واپس ملنے کا موقع زیادہ ہوتا ہے۔"
+  },
+  {
+   "title": "اپنے فون اور کھاتوں کو محفوظ بنائیں",
+   "text": "اپنے خفیہ الفاظ (passwords) اور PIN بدل لیں۔ اگر انہوں نے آپ سے AnyDesk یا TeamViewer جیسی کوئی ایپ انسٹال کروائی تھی، تو اسے فون سے ہٹا دیں۔"
+  },
+  {
+   "title": "ثبوت سنبھال کر رکھیں",
+   "text": "اسکرین شاٹ، فون نمبر، لنک اور لین دین کے نمبر محفوظ رکھیں۔ پیغامات کو مت مٹائیں۔"
+  },
+  {
+   "title": "رقم واپس دلانے کے جھانسے سے بچیں",
+   "text": "جو بھی شخص آپ کے پیسے واپس دلانے کے بدلے فیس مانگے، وہ بھی دھوکہ باز ہے۔"
+  },
+  {
+   "title": "کسی بھروسے کے بندے سے بات کریں",
+   "text": "یہ آپ کی غلطی نہیں ہے۔ دھوکہ باز بہت ماہر ہوتے ہیں۔ گھر والوں کو بتانے سے وہ بھی محفوظ رہیں گے۔"
+  }
+ ],
+ "yoruba": [
+  {
+   "title": "Dẹkun gbogbo ibaraẹnisọrọ ni bayii",
+   "text": "Má ṣe dahun, má ṣe fi owo ranṣẹ si i mọ, ki o si má ṣe fun wọn ni nọmba aṣiri kankan, koda ti wọn ba ni wọn ma fun ọ ni owo rẹ pada."
+  },
+  {
+   "title": "Pe banki rẹ tabi ile-iṣẹ owo ori foonu rẹ lẹsẹkẹsẹ",
+   "text": "Sọ fun wọn lati dẹkun kaadi rẹ tabi akanti rẹ, ki wọn si da owo na duro tabi ja fún un. Awọn wakati akọkọ ni o ṣe pataki julọ."
+  },
+  {
+   "title": "Sọ nipa ẹ̀tàn na",
+   "text": "Lo nọmba iranlọwọ ti o wa ni isalẹ. Ni India, pe 1930 ni kete bi o ti ṣee: iroyin kiakia ni o ni anfani ti o dara julọ lati di owo na."
+  },
+  {
+   "title": "Dabo bo foonu rẹ ati awọn akanti rẹ",
+   "text": "Yi awọn ọrọ aṣiri rẹ ati nọmba PIN rẹ pada. Ti wọn ba ni ki o fi ohun elo kan sori foonu bii AnyDesk tabi TeamViewer sori foonu rẹ, pa a rẹ kuro."
+  },
+  {
+   "title": "Tọju awọn ẹ̀ri na",
+   "text": "Fipamọ awọn aworan foonu, awọn nọmba foonu, awọn ọna asopọ ati awọn nọmba iṣowo owo. Má ṣe pa awọn ifiranṣẹ rẹ kuro."
+  },
+  {
+   "title": "Ṣọra fun awọn iranlọwọ 'igbapada'",
+   "text": "Ẹnikẹni ti o ba beere owo lati gba owo rẹ pada jẹ adigunjale pẹlu."
+  },
+  {
+   "title": "Ba eniyan ti o gbẹkẹle sọrọ",
+   "text": "Kii ṣe aṣiṣe rẹ. Awọn adigunjale jẹ alamọdaju. Sísọ fun ẹbi tun n daabobo wọn."
+  }
+ ]
+}

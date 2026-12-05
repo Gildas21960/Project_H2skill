@@ -31,6 +31,10 @@ The answer includes:
 - 🔊 a **"Listen"** button that reads the answer aloud in the chosen language, for people who struggle to read
 
 **Also built in:**
+- 💬 **AI assistant chat:** after a verdict, ask follow-up questions ("I already clicked the link, what now?"). Answers stay on topic, never ask for codes, and can be read aloud.
+- 📚 **Scam library:** the 8 most common scams today (digital arrest, fake KYC, task scams, "Hi Mum", fake delivery, lottery, investment, utility disconnection), with warning signs and a one-click example.
+- 🎯 **"Scam or not?" quiz:** 6 realistic messages with explanations, a score and a "challenge a friend" share.
+- 🕘 **Recent checks:** history saved only on the user's own device.
 - 🚨 **"I already paid or shared my details"** mode: step-by-step emergency actions (block the card, call 1930 fast, keep evidence, beware of "recovery" scams), pre-translated into 20 languages, with read-aloud.
 - 📲 **Installable app (PWA):** add it to the home screen. On Android, a suspicious SMS or WhatsApp message can be **shared straight to ScamShield**.
 - 🛡️ **Abuse protection:** a per-visitor rate limit and a daily AI budget, so the free Gemini quota can't be drained. Past the budget, the offline checker takes over.

@@ -9,7 +9,9 @@ from fastapi.staticfiles import StaticFiles
 load_dotenv()
 
 from . import ratelimit  # noqa: E402
-from .analyzer import _client, _models, analyze  # noqa: E402
+from pydantic import BaseModel, Field  # noqa: E402
+
+from .analyzer import _client, _models, analyze, followup  # noqa: E402
 from .emergency import get_steps  # noqa: E402
 from .helplines import HELPLINES, get_helplines  # noqa: E402
 
@@ -73,6 +75,23 @@ async def analyze_endpoint(
     result = analyze(text=text, language=language, country=help_info["name"], image=img, audio=aud)
     result["helplines"] = help_info
     return result
+
+
+class FollowUp(BaseModel):
+    question: str = Field(..., min_length=1, max_length=500)
+    context: dict = {}
+    history: list[dict] = []
+    language: str = "English"
+    country: str = "OTHER"
+
+
+@app.post("/api/followup")
+def followup_endpoint(body: FollowUp, request: Request):
+    _limit(request)
+    language = body.language if body.language in LANGUAGES else "English"
+    help_info = get_helplines(body.country)
+    helplines = "; ".join(f"{h['label']}: {h['value']}" for h in help_info["items"])
+    return followup(body.question, body.context or {}, body.history or [], language, helplines)
 
 
 @app.get("/api/emergency")

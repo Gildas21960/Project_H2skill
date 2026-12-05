@@ -1,7 +1,7 @@
 // Minimal service worker: makes the app installable and keeps the page
 // shell available offline. API calls always go to the network.
-const CACHE = "scamshield-v2";
-const SHELL = ["/", "/static/styles.css", "/static/app.js", "/manifest.webmanifest", "/static/icons/icon-192.png"];
+const CACHE = "scamshield-v4";
+const SHELL = ["/", "/static/styles.css?v=4", "/static/app.js?v=4", "/manifest.webmanifest", "/static/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

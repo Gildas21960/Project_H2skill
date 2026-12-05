@@ -111,3 +111,9 @@ def test_api_offline_roundtrip(monkeypatch):
 
 def test_index_served():
     assert "ScamShield" in client.get("/").text
+
+
+def test_followup_offline_and_validation():
+    r = client.post("/api/followup", json={"question": "Am I safe?", "context": {"risk_level": "dangerous"}})
+    assert r.status_code == 200 and r.json()["mode"] == "offline"
+    assert client.post("/api/followup", json={"question": ""}).status_code == 422

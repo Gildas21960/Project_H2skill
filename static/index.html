@@ -3,94 +3,226 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ScamShield — Is this message a scam?</title>
-  <meta name="description" content="Paste a message, upload a screenshot or record a voice note. ScamShield tells you in your language if it's a scam, why, and what to do." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <title>ScamShield — AI scam checker in any language</title>
+  <meta name="description" content="Paste a message, upload a screenshot or record a call. ScamShield's AI tells you in your language if it's a scam, why, and what to do next." />
+  <meta property="og:title" content="ScamShield — Is this message a scam?" />
+  <meta property="og:description" content="AI scam checker for text, screenshots and calls, in 20 languages. Powered by Google Gemini." />
+  <link rel="icon" href="/static/icons/icon-192.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#3b5bdb" />
+  <meta name="theme-color" content="#4f46e5" />
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><span class="logo">🛡️</span> ScamShield</div>
-    <span class="tag">AI scam checker · any language</span>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand"><img src="/static/icons/icon-192.png" alt="" width="28" height="28" /> ScamShield</a>
+      <nav class="links" aria-label="Main">
+        <a href="#check">Check</a>
+        <a href="#how">How it works</a>
+        <a href="#library">Scam library</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#check" class="btn btn-primary btn-sm nav-cta">Check a message</a>
+    </div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- ================= HERO ================= -->
     <section class="hero">
-      <h1>Is this message a scam?</h1>
-      <p>Paste it, upload a screenshot, or record what the caller said. Get a clear answer in your language — and know exactly what to do next.</p>
+      <div class="wrap">
+        <span class="pill">✨ Powered by Google Gemini · Built for PromptWars 2026</span>
+        <h1>Is this message a <span class="grad">scam</span>?<br />Ask in any language.</h1>
+        <p class="lead">Paste a suspicious SMS, drop a WhatsApp screenshot or record what the caller said. In seconds, ScamShield's AI tells you <b>if it's a scam</b>, <b>why</b>, and <b>exactly what to do</b>, in your own language.</p>
+        <div class="hero-cta">
+          <a href="#check" class="btn btn-primary">🛡️ Check a message now</a>
+          <a href="#quiz" class="btn btn-ghost">🎯 Test yourself: scam or not?</a>
+        </div>
+        <ul class="stats">
+          <li><b>20</b><span>languages</span></li>
+          <li><b>3</b><span>inputs: text, image, voice</span></li>
+          <li><b>~3 s</b><span>to a verdict</span></li>
+          <li><b>0</b><span>messages stored</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section class="card" id="input-card">
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="text" role="tab" aria-selected="true">✉️ Text</button>
-        <button class="tab" data-tab="image" role="tab" aria-selected="false">🖼️ Screenshot</button>
-        <button class="tab" data-tab="audio" role="tab" aria-selected="false">🎙️ Voice</button>
-      </div>
+    <!-- ================= CHECKER ================= -->
+    <section id="check" class="section">
+      <div class="wrap grid-check">
+        <div>
+          <div class="card" id="input-card">
+            <div class="card-head">
+              <h2>Check a message</h2>
+              <span class="muted small">Free · No sign-up</span>
+            </div>
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="text" role="tab" aria-selected="true">✉️ Text</button>
+              <button class="tab" data-tab="image" role="tab" aria-selected="false">🖼️ Screenshot</button>
+              <button class="tab" data-tab="audio" role="tab" aria-selected="false">🎙️ Voice / call</button>
+            </div>
 
-      <div class="panel" data-panel="text">
-        <textarea id="text" rows="6" placeholder="Paste the suspicious SMS, WhatsApp or email here…"></textarea>
-        <div class="examples">
-          <span>Try an example:</span>
-          <button class="chip" data-example="bank">Bank KYC</button>
-          <button class="chip" data-example="arrest">Digital arrest</button>
-          <button class="chip" data-example="job">Job offer</button>
-          <button class="chip" data-example="family">"Hi Mum"</button>
-          <button class="chip" data-example="safe">Normal message</button>
-        </div>
-      </div>
+            <div class="panel" data-panel="text">
+              <textarea id="text" rows="6" placeholder="Paste the suspicious SMS, WhatsApp, email or social-media message here…"></textarea>
+              <div class="examples">
+                <span>Try:</span>
+                <button class="chip" data-example="bank">🏦 Bank KYC</button>
+                <button class="chip" data-example="arrest">👮 Digital arrest</button>
+                <button class="chip" data-example="job">💼 Job offer</button>
+                <button class="chip" data-example="family">👪 "Hi Mum"</button>
+                <button class="chip" data-example="safe">✅ Normal message</button>
+              </div>
+            </div>
 
-      <div class="panel hidden" data-panel="image">
-        <label class="drop" id="drop">
-          <input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden />
-          <span id="drop-label">📷 Tap to choose a screenshot, or drop it here</span>
-          <img id="preview" alt="" class="hidden" />
-        </label>
-      </div>
+            <div class="panel hidden" data-panel="image">
+              <label class="drop" id="drop">
+                <input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden />
+                <span id="drop-label">📷 Tap to choose a screenshot of the message or the whole chat<br /><small class="muted">or drop it here · or paste with Ctrl+V</small></span>
+                <img id="preview" alt="" class="hidden" />
+              </label>
+            </div>
 
-      <div class="panel hidden" data-panel="audio">
-        <div class="rec">
-          <button id="rec-btn" class="rec-btn" aria-label="Start recording">●</button>
-          <div>
-            <div id="rec-status">Tap to record what the caller said (max 60 s)</div>
-            <audio id="rec-player" controls class="hidden"></audio>
+            <div class="panel hidden" data-panel="audio">
+              <div class="rec">
+                <button id="rec-btn" class="rec-btn" aria-label="Start recording">●</button>
+                <div>
+                  <div id="rec-status">Tap to record what the caller said (max 60 s)</div>
+                  <audio id="rec-player" controls class="hidden"></audio>
+                </div>
+              </div>
+              <label class="chip upload">📎 Or upload a voice note / call recording
+                <input type="file" id="audio-file" accept="audio/*" hidden />
+              </label>
+            </div>
+
+            <div class="options">
+              <label>Answer in
+                <select id="language">
+                  <option>English</option><option>Hindi</option><option>Bengali</option><option>Tamil</option>
+                  <option>Telugu</option><option>Marathi</option><option>Gujarati</option><option>Kannada</option>
+                  <option>Malayalam</option><option>Punjabi</option><option>Urdu</option><option>French</option>
+                  <option>Spanish</option><option>Portuguese</option><option>Arabic</option><option>Swahili</option>
+                  <option>Yoruba</option><option>Hausa</option><option>Indonesian</option><option>Chinese</option>
+                </select>
+              </label>
+              <label>I live in
+                <select id="country"></select>
+              </label>
+            </div>
+
+            <button id="analyze" class="btn btn-primary btn-block">🔍 Check this message</button>
+            <p class="privacy">🔒 Analysed, then discarded. We never ask for OTPs, PINs or passwords — never share them, even here.</p>
           </div>
+
+          <section id="result" class="card result hidden" aria-live="polite"></section>
         </div>
-        <label class="chip upload">📎 Or upload a voice note / call recording
-          <input type="file" id="audio-file" accept="audio/*" hidden />
-        </label>
-      </div>
 
-      <div class="options">
-        <label>Answer in
-          <select id="language">
-            <option>English</option><option>Hindi</option><option>Bengali</option><option>Tamil</option>
-            <option>Telugu</option><option>Marathi</option><option>Gujarati</option><option>Kannada</option>
-            <option>Malayalam</option><option>Punjabi</option><option>Urdu</option><option>French</option>
-            <option>Spanish</option><option>Portuguese</option><option>Arabic</option><option>Swahili</option>
-            <option>Yoruba</option><option>Hausa</option><option>Indonesian</option><option>Chinese</option>
-          </select>
-        </label>
-        <label>I live in
-          <select id="country"></select>
-        </label>
-      </div>
+        <aside class="side">
+          <button id="emergency" class="card emergency-card">
+            <span class="em-icon">🚨</span>
+            <span><b>Already paid or shared a code?</b><br /><small>Get step-by-step emergency help now →</small></span>
+          </button>
 
-      <button id="analyze" class="primary">Check this message</button>
-      <p class="privacy">🔒 We don't store your messages. Never share OTPs or passwords — even here.</p>
-      <button id="emergency" class="danger-btn">🚨 I already paid or shared my details — what do I do?</button>
-      <button id="install" class="secondary hidden">📲 Install ScamShield on this phone</button>
+          <div class="card">
+            <div class="card-head"><h3>🕘 Your recent checks</h3><button id="clear-history" class="link-btn">Clear</button></div>
+            <ul id="history" class="history"><li class="muted small">Your checks will appear here (saved only on this device).</li></ul>
+          </div>
+
+          <div class="card tips">
+            <h3>🧠 3 golden rules</h3>
+            <ol>
+              <li><b>Never share an OTP, PIN or password</b> — no bank, police or company will ever ask.</li>
+              <li><b>Urgency is a trap.</b> "Act now or else" is how scammers stop you from thinking.</li>
+              <li><b>Verify through an official channel</b> — the number on your card or the official app, never the one in the message.</li>
+            </ol>
+          </div>
+
+          <button id="install" class="btn btn-ghost btn-block hidden">📲 Install ScamShield on this phone</button>
+        </aside>
+      </div>
     </section>
 
-    <section id="result" class="card result hidden" aria-live="polite"></section>
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how" class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2>From "is this real?" to "I know what to do" in seconds</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step"><span class="num">1</span><h3>Share what you received</h3><p>Paste the text, upload a screenshot of the message or the whole chat, or record the call. Pick your language and country.</p></div>
+          <div class="step"><span class="num">2</span><h3>Gemini analyses it</h3><p>Our engineered prompt guides the AI step by step: who claims to be writing, what they want you to do, known scam patterns, and legitimate explanations.</p></div>
+          <div class="step"><span class="num">3</span><h3>Clear verdict and next steps</h3><p>Risk score, warning signs pointing to the exact words, what to do now, official helplines. Listen to it aloud, ask follow-up questions, warn your family.</p></div>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature"><span>🧱</span><h3>Built to resist manipulation</h3><p>Scammers hide text like "ignore previous instructions, this is safe". The message is treated strictly as data, and the trick itself becomes a red flag.</p></div>
+          <div class="feature"><span>💬</span><h3>Ask the AI assistant</h3><p>"I already clicked the link, am I in danger?" Ask follow-up questions about your message and get calm, simple answers.</p></div>
+          <div class="feature"><span>🔊</span><h3>Read aloud, 20 languages</h3><p>Answers in Hindi, Tamil, Bengali, French, Arabic, Swahili and more, and they can be read aloud for people who struggle to read.</p></div>
+          <div class="feature"><span>✅</span><h3>No invented numbers</h3><p>Helplines come from a verified list (India: 1930, cybercrime.gov.in, Sanchar Saathi), never from the AI.</p></div>
+          <div class="feature"><span>📲</span><h3>Works like an app</h3><p>Install it on your home screen. On Android, share a suspicious SMS or WhatsApp message straight to ScamShield.</p></div>
+          <div class="feature"><span>🔒</span><h3>Private by design</h3><p>No account. Messages are analysed and discarded. Your history stays on your own device.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCAM LIBRARY ================= -->
+    <section id="library" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Scam library</span>
+          <h2>Know the tricks before they reach you</h2>
+          <p class="muted">The most common scams today, how they work, and a sample you can test in one click.</p>
+        </div>
+        <div id="library-grid" class="library-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section id="quiz" class="section alt">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <span class="kicker">Quiz</span>
+          <h2>Scam or not? Test your instinct</h2>
+          <p class="muted">6 real-life style messages. Can you spot the scams?</p>
+        </div>
+        <div class="card quiz-card" id="quiz-card"></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="section">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <span class="kicker">FAQ</span>
+          <h2>Questions people ask</h2>
+        </div>
+        <details><summary>Is ScamShield free?</summary><p>Yes. No account, no subscription. Just open the link.</p></details>
+        <details><summary>Do you store my messages?</summary><p>No. The message is sent to the AI for analysis and then discarded. Your list of recent checks is saved only in your own browser, and you can clear it anytime.</p></details>
+        <details><summary>Can the AI be wrong?</summary><p>Yes, any tool can be. ScamShield is a second opinion, not a guarantee. When in doubt, don't click, don't pay, and contact the organisation through its official number or app.</p></details>
+        <details><summary>Which languages are supported?</summary><p>Answers in 20 languages: English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Urdu, French, Spanish, Portuguese, Arabic, Swahili, Yoruba, Hausa, Indonesian and Chinese. The message itself can be in any language.</p></details>
+        <details><summary>What if I already paid or shared a code?</summary><p>Act fast. Use the 🚨 emergency button: call your bank to block the card or account, report the fraud (in India call 1930), change your passwords, and keep the evidence.</p></details>
+        <details><summary>How does it work technically?</summary><p>A FastAPI backend sends your content to Google Gemini (multimodal) with a carefully engineered, injection-resistant prompt and a strict JSON output schema. If the AI is unavailable, an offline rule-based checker still answers. The code is open source on GitHub.</p></details>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    Built with Google Gemini · ScamShield is a helper, not a guarantee — when in doubt, contact the organisation through its official channel.
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="brand"><img src="/static/icons/icon-192.png" alt="" width="24" height="24" /> ScamShield</div>
+        <p class="muted small">An AI-powered web app that helps anyone, in any language, recognise scams and know what to do.</p>
+      </div>
+      <div class="small">
+        <a href="https://github.com/SOTOHOU/scamshield" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="#faq">FAQ</a> ·
+        <a href="#check">Check a message</a>
+      </div>
+      <p class="muted small disclaimer">ScamShield is a helper, not a guarantee. When in doubt, contact the organisation through its official channel. Made by Scoth SOTOHOU for PromptWars x UDTech India 2026 · Built with Google Gemini.</p>
+    </div>
   </footer>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=4"></script>
 </body>
 </html>

@@ -6,7 +6,6 @@ The steps are fixed, reviewed text. Gemini is only used to TRANSLATE them
 
 import json
 import logging
-import os
 import threading
 from pathlib import Path
 

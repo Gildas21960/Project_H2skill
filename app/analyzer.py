@@ -1,9 +1,13 @@
 """Gemini-powered analysis with structured JSON output and offline fallback."""
 
+import copy
+import hashlib
 import json
 import logging
 import os
+import threading
 import time
+from collections import OrderedDict
 
 from .heuristics import analyze_offline
 from .prompts import RESPONSE_SCHEMA, SYSTEM_PROMPT, USER_TEMPLATE
@@ -11,21 +15,60 @@ from .ratelimit import ai_budget_available
 
 log = logging.getLogger("scamshield")
 
-MAX_TEXT_CHARS = 8000
+from .config import MAX_TEXT_CHARS  # noqa: E402
+
 COOLDOWN_SECONDS = 120  # skip a failing model for 2 minutes
 _cooldown: dict[str, float] = {}
 LEVELS = {"safe", "suspicious", "dangerous"}
 
 
+_clients: dict[str, object] = {}
+_client_lock = threading.Lock()
+
+
 def _client():
+    """Return one shared Gemini client per API key (connection pooling), or None in offline mode."""
     key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     if not key:
         return None
-    from google import genai
-    from google.genai import types
+    with _client_lock:
+        if key not in _clients:
+            from google import genai
+            from google.genai import types
 
-    # 25 s per call so a stuck model never freezes the demo
-    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=25_000))
+            # 25 s per call so a stuck model never freezes the app
+            _clients[key] = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=25_000))
+        return _clients[key]
+
+
+# Small LRU cache of recent text-only verdicts: identical messages (e.g. a viral scam SMS)
+# are answered instantly without spending AI quota.
+CACHE_SIZE = 256
+CACHE_TTL_SECONDS = 3600
+_cache: OrderedDict[str, tuple[float, dict]] = OrderedDict()
+_cache_lock = threading.Lock()
+
+
+def _cache_key(text: str, language: str, country: str) -> str:
+    return hashlib.sha256(f"{language}|{country}|{text.strip()}".encode()).hexdigest()
+
+
+def _cache_get(key: str) -> dict | None:
+    with _cache_lock:
+        hit = _cache.get(key)
+        if not hit or hit[0] < time.time():
+            _cache.pop(key, None)
+            return None
+        _cache.move_to_end(key)
+        return copy.deepcopy(hit[1])
+
+
+def _cache_put(key: str, value: dict) -> None:
+    with _cache_lock:
+        _cache[key] = (time.time() + CACHE_TTL_SECONDS, copy.deepcopy(value))
+        _cache.move_to_end(key)
+        while len(_cache) > CACHE_SIZE:
+            _cache.popitem(last=False)
 
 
 def _normalise(result: dict) -> dict:
@@ -67,6 +110,10 @@ def analyze(
     client = _client()
     if client is None:
         return analyze_offline(text)
+    key = _cache_key(text, language, country) if text.strip() and not image and not audio else None
+    if key and (cached := _cache_get(key)):
+        cached["cached"] = True
+        return cached
     if not ai_budget_available():
         result = analyze_offline(text)
         result["notice"] = "Daily AI budget reached, offline checker used."
@@ -108,6 +155,8 @@ def analyze(
             result = _normalise(json.loads(response.text))
             result["mode"] = "gemini"
             result["model"] = model
+            if key:
+                _cache_put(key, result)
             return result
         except Exception as exc:  # busy model, quota, network, bad JSON...
             log.warning("Gemini model %s failed: %s", model, str(exc)[:200])

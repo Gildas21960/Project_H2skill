@@ -69,7 +69,8 @@ They choose the language for the answer (20 languages, including Hindi, Bengali,
 - Automatic fallback across several Gemini models: busy or retired models are skipped and put on a short cooldown.
 - If the AI service is unreachable, an offline rule-based checker still answers, and the answer is clearly labelled as offline.
 - Abuse protection: a per-visitor rate limit and a daily AI budget, so the free quota can't be drained during judging.
-- 15 automated tests, including an injection test case, model-output validation and rate limiting.
+- 54 automated tests with 95% code coverage (fake Gemini client to test the AI path), CI on GitHub Actions, ruff lint clean.
+- Security headers (strict CSP, HSTS), uploads verified by real file signature, non-root Docker image.
 
 ## Tech stack
 

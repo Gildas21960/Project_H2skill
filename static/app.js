@@ -91,16 +91,27 @@ let activeTab = "text";
 let imageFile = null;
 let audioBlob = null;
 
-$$(".tab").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    activeTab = btn.dataset.tab;
-    $$(".tab").forEach((b) => {
-      b.classList.toggle("active", b === btn);
-      b.setAttribute("aria-selected", b === btn);
-    });
-    $$(".panel").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== activeTab));
-  })
-);
+const tabs = [...$$(".tab")];
+function selectTab(btn, focus = false) {
+  activeTab = btn.dataset.tab;
+  tabs.forEach((b) => {
+    const on = b === btn;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1; // roving tabindex (WAI-ARIA tabs pattern)
+  });
+  $$(".panel").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== activeTab));
+  if (focus) btn.focus();
+}
+tabs.forEach((btn, i) => {
+  btn.addEventListener("click", () => selectTab(btn));
+  btn.addEventListener("keydown", (e) => {
+    const moves = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i };
+    if (!(e.key in moves)) return;
+    e.preventDefault();
+    selectTab(tabs[(i + moves[e.key] + tabs.length) % tabs.length], true);
+  });
+});
 
 $$("[data-example]").forEach((c) => c.addEventListener("click", () => useExample(c.dataset.example)));
 
@@ -157,12 +168,16 @@ $("#rec-btn").addEventListener("click", async () => {
       player.classList.remove("hidden");
       $("#rec-btn").classList.remove("recording");
       $("#rec-btn").textContent = "●";
+      $("#rec-btn").setAttribute("aria-pressed", "false");
+      $("#rec-btn").setAttribute("aria-label", "Start recording");
       $("#rec-status").textContent = "Recorded. Tap ● to record again.";
     };
     recorder.start();
     stopTimer = setTimeout(() => recorder.state === "recording" && recorder.stop(), 60000);
     $("#rec-btn").classList.add("recording");
     $("#rec-btn").textContent = "■";
+    $("#rec-btn").setAttribute("aria-pressed", "true");
+    $("#rec-btn").setAttribute("aria-label", "Stop recording");
     $("#rec-status").textContent = "Recording… tap ■ to stop";
   } catch {
     $("#rec-status").textContent = "Microphone not available. Allow access or use the Text tab.";
@@ -266,8 +281,8 @@ $("#analyze").addEventListener("click", async () => {
 function render(d, language = "English", content = "") {
   const L = LEVEL[d.risk_level] || LEVEL.suspicious;
   const flags = (d.red_flags || [])
-    .map((f) => `<li><strong>${esc(f.signal)}</strong><span>${esc(f.explanation)}</span></li>`).join("");
-  const actions = (d.actions || []).map((a) => `<li>${esc(a)}</li>`).join("");
+    .map((f) => `<li dir="auto"><strong>${esc(f.signal)}</strong><span>${esc(f.explanation)}</span></li>`).join("");
+  const actions = (d.actions || []).map((a) => `<li dir="auto">${esc(a)}</li>`).join("");
   const help = helpHtml(d.helplines);
   current = { ...d, content: (content || "").slice(0, 3000), language };
   chatHistory = [];
@@ -279,30 +294,31 @@ function render(d, language = "English", content = "") {
   const out = $("#result");
   out.innerHTML = `
     <div class="verdict ${esc(d.risk_level)}">
-      <div class="icon">${L.icon}</div>
+      <div class="icon" aria-hidden="true">${L.icon}</div>
       <div>
         <h2>${L.title} · ${d.risk_score}/100</h2>
         <div class="type">${esc(d.scam_type)}</div>
       </div>
     </div>
-    <div class="meter"><div style="width:${d.risk_score}%;background:${L.color}"></div></div>
-    <p class="summary">${esc(d.summary)}</p>
+    <div class="meter" role="img" aria-label="Risk score ${d.risk_score} out of 100"><div style="width:${d.risk_score}%;background:${L.color}"></div></div>
+    <p class="summary" dir="auto">${esc(d.summary)}</p>
     ${flags ? `<h3>🚩 Warning signs</h3><ul class="flags">${flags}</ul>` : ""}
     ${actions ? `<h3>👉 What to do now</h3><ol class="actions">${actions}</ol>` : ""}
     ${help ? `<h3>📞 Report it (${esc(d.helplines.name)})</h3><div class="help">${help}</div>` : ""}
-    ${d.transcript ? `<h3>📝 What we read / heard</h3><div class="transcript">${esc(d.transcript)}</div>` : ""}
+    ${d.transcript ? `<h3>📝 What we read / heard</h3><div class="transcript" dir="auto">${esc(d.transcript)}</div>` : ""}
     <div class="row">
-      <button class="secondary" id="listen">🔊 Listen</button>
-      <button class="secondary" id="share">📤 Warn family</button>
-      <button class="secondary" id="again">↺ New check</button>
+      <button type="button" class="secondary" id="listen" aria-label="Listen to the answer">🔊 Listen</button>
+      <button type="button" class="secondary" id="share">📤 Warn family</button>
+      <button type="button" class="secondary" id="again">↺ New check</button>
     </div>
-    ${d.risk_level !== "safe" ? `<button class="danger-btn" id="emergency2">🚨 I already paid or shared my details</button>` : ""}
+    ${d.risk_level !== "safe" ? `<button type="button" class="danger-btn" id="emergency2">🚨 I already paid or shared my details</button>` : ""}
     <div class="chat">
       <h3>💬 Ask ScamShield about this message</h3>
-      <div class="suggest">${suggestions.map((s) => `<button class="chip ask">${esc(s)}</button>`).join("")}</div>
-      <div class="chat-log" id="chat-log"></div>
+      <div class="suggest" role="group" aria-label="Suggested questions">${suggestions.map((s) => `<button type="button" class="chip ask">${esc(s)}</button>`).join("")}</div>
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation with the assistant"></div>
       <form class="chat-form" id="chat-form">
-        <input id="chat-input" maxlength="500" placeholder="Ask a question in any language…" autocomplete="off" />
+        <label for="chat-input" class="sr-only">Your question</label>
+        <input id="chat-input" maxlength="500" placeholder="Ask a question in any language…" autocomplete="off" dir="auto" />
         <button class="btn btn-primary btn-sm" type="submit">Send</button>
       </form>
     </div>
@@ -310,6 +326,7 @@ function render(d, language = "English", content = "") {
   `;
   out.classList.remove("hidden");
   out.scrollIntoView({ behavior: "smooth", block: "start" });
+  out.focus({ preventScroll: true }); // screen readers land on the verdict
 
   const spoken = [`${L.title}. ${d.summary}`, ...(d.red_flags || []).map((f) => f.explanation), ...(d.actions || [])].join(" ");
   $("#listen").onclick = (e) => speak(spoken, language, e.currentTarget);
@@ -341,11 +358,14 @@ function render(d, language = "English", content = "") {
 function bubble(role, text) {
   const div = document.createElement("div");
   div.className = `bubble ${role}`;
+  div.dir = "auto";
   div.textContent = text;
   if (role === "assistant" && text && !text.startsWith("…")) {
     const b = document.createElement("button");
     b.className = "say";
+    b.type = "button";
     b.title = "Listen";
+    b.setAttribute("aria-label", "Listen to this answer");
     b.textContent = "🔊";
     b.onclick = () => speak(text, current?.language || "English", b);
     div.appendChild(b);
@@ -397,16 +417,17 @@ async function showEmergency() {
   try {
     const r = await fetch(`/api/emergency?language=${encodeURIComponent(language)}&country=${encodeURIComponent(country)}`);
     const d = await r.json();
-    const steps = d.steps.map((s, i) => `<li><strong>${i + 1}. ${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join("");
+    const steps = d.steps.map((s, i) => `<li dir="auto"><strong>${i + 1}. ${esc(s.title)}</strong><span>${esc(s.text)}</span></li>`).join("");
     out.innerHTML = `
-      <div class="verdict dangerous"><div class="icon">🚨</div><div><h2>Act now — step by step</h2>
+      <div class="verdict dangerous"><div class="icon" aria-hidden="true">🚨</div><div><h2>Act now — step by step</h2>
         <div class="type">You are not alone, and it is not your fault. Follow these steps in order.</div></div></div>
       <h3>📞 Call first (${esc(d.helplines.name)})</h3><div class="help">${helpHtml(d.helplines)}</div>
       <h3>✅ What to do</h3><ol class="flags steps">${steps}</ol>
       <div class="row">
-        <button class="secondary" id="listen">🔊 Listen</button>
-        <button class="secondary" id="again">↺ Back</button>
+        <button type="button" class="secondary" id="listen" aria-label="Listen to the steps">🔊 Listen</button>
+        <button type="button" class="secondary" id="again">↺ Back</button>
       </div>`;
+    out.focus({ preventScroll: true });
     const spoken = d.steps.map((s, i) => `${i + 1}. ${s.title}. ${s.text}`).join(" ");
     $("#listen").onclick = (e) => speak(spoken, d.translated ? language : "English", e.currentTarget);
     $("#again").onclick = () => { synth?.cancel(); out.classList.add("hidden"); $("#check").scrollIntoView({ behavior: "smooth" }); };
@@ -441,7 +462,7 @@ function renderHistory() {
     const L = LEVEL[h.d.risk_level] || LEVEL.suspicious;
     const li = document.createElement("li");
     const ago = Math.max(1, Math.round((Date.now() - h.t) / 60000));
-    li.innerHTML = `<button><span class="dot" style="background:${L.color}"></span>
+    li.innerHTML = `<button type="button"><span class="dot" aria-hidden="true" style="background:${L.color}"></span>
       <span style="min-width:0"><div class="h-text">${esc(h.preview)}</div>
       <div class="h-meta">${L.title} · ${h.d.risk_score}/100 · ${ago < 60 ? ago + " min" : Math.round(ago / 60) + " h"} ago</div></span></button>`;
     li.querySelector("button").onclick = () => render(h.d, h.language, h.preview);
@@ -456,11 +477,11 @@ renderHistory();
 // ====================================================================
 $("#library-grid").innerHTML = LIBRARY.map((s) => `
   <article class="scam-card">
-    <span class="emoji">${s.emoji}</span>
+    <span class="emoji" aria-hidden="true">${s.emoji}</span>
     <h3>${esc(s.name)}</h3>
     <p>${esc(s.how)}</p>
     <ul>${s.signs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-    <button class="chip" data-lib="${s.ex}">🔍 Test an example</button>
+    <button type="button" class="chip" data-lib="${s.ex}" aria-label="Test an example of ${esc(s.name)}">🔍 Test an example</button>
   </article>`).join("");
 $$("[data-lib]").forEach((b) => b.addEventListener("click", () => useExample(b.dataset.lib)));
 
@@ -474,8 +495,8 @@ function renderQuiz() {
   if (qi >= QUIZ.length) {
     const msg = qscore === QUIZ.length ? "Perfect! You have a sharp eye. 🏆" : qscore >= 4 ? "Great job! Stay alert. 👏" : "Scammers are tricky — keep ScamShield close. 💪";
     card.innerHTML = `<div class="quiz-end"><div class="big">${qscore}/${QUIZ.length}</div><p>${msg}</p>
-      <div class="row"><button class="secondary" id="q-restart">↺ Play again</button>
-      <button class="secondary" id="q-share">📤 Challenge a friend</button></div></div>`;
+      <div class="row"><button type="button" class="secondary" id="q-restart">↺ Play again</button>
+      <button type="button" class="secondary" id="q-share">📤 Challenge a friend</button></div></div>`;
     $("#q-restart").onclick = () => { qi = 0; qscore = 0; renderQuiz(); };
     $("#q-share").onclick = async () => {
       const t = `I scored ${qscore}/${QUIZ.length} on the ScamShield "Scam or not?" quiz. Can you beat me? ${location.origin}/#quiz`;
@@ -487,10 +508,10 @@ function renderQuiz() {
   card.innerHTML = `
     <div class="quiz-top"><span>Question ${qi + 1} of ${QUIZ.length}</span><span>Score: ${qscore}</span></div>
     <div class="quiz-progress"><div style="width:${(qi / QUIZ.length) * 100}%"></div></div>
-    <div class="quiz-msg"><div class="quiz-from">${esc(q.from)}</div>${esc(q.text)}</div>
+    <div class="quiz-msg" role="article" aria-label="Message ${qi + 1}"><div class="quiz-from">${esc(q.from)}</div>${esc(q.text)}</div>
     <div class="quiz-choices">
-      <button class="btn btn-ghost" data-a="1">🚫 Scam</button>
-      <button class="btn btn-ghost" data-a="0">✅ Safe</button>
+      <button type="button" class="btn btn-ghost" data-a="1">🚫 Scam</button>
+      <button type="button" class="btn btn-ghost" data-a="0">✅ Safe</button>
     </div>
     <div id="q-fb"></div>`;
   card.querySelectorAll("[data-a]").forEach((b) =>
@@ -500,7 +521,8 @@ function renderQuiz() {
       card.querySelectorAll("[data-a]").forEach((x) => (x.disabled = true));
       $("#q-fb").innerHTML = `<div class="quiz-feedback ${right ? "right" : "wrong"}">
         <b>${right ? "✔ Correct!" : "✘ Not quite."}</b> This message is <b>${q.scam ? "a scam" : "safe"}</b>.<br>${esc(q.why)}</div>
-        <div class="row"><button class="btn btn-primary btn-block" id="q-next">${qi + 1 < QUIZ.length ? "Next →" : "See my score"}</button></div>`;
+        <div class="row"><button type="button" class="btn btn-primary btn-block" id="q-next">${qi + 1 < QUIZ.length ? "Next →" : "See my score"}</button></div>`;
+      $("#q-next").focus();
       $("#q-next").onclick = () => { qi++; renderQuiz(); };
     })
   );

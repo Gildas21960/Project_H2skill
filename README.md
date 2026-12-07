@@ -50,6 +50,24 @@ Answers are available in **20 languages**, including Hindi, Bengali, Tamil, Telu
 - **No hallucinated helplines.** Phone numbers and reporting sites come from a curated, verified table, not from the model.
 - **Always available.** If the AI service is unreachable, a rule-based offline checker still answers, and the answer is clearly labelled as offline.
 
+## Engineering quality
+
+| Area | What we did |
+|---|---|
+| **Testing** | 54 automated tests (pytest), **95% code coverage**. Gemini is replaced by a fake client to test the real AI path: prompt fencing, model fallback, cache, budget, JSON validation. CI on every push (GitHub Actions: ruff + pytest, fails under 85% coverage). |
+| **Security** | Strict Content-Security-Policy (no inline scripts), HSTS, `X-Frame-Options: DENY`, `nosniff`, Permissions-Policy. Uploads are checked by **real file signature**, not just MIME type, plus an 8 MB cap. Allow-listed languages, rate limiting, daily AI budget, no API docs exposed, secrets only in env vars, Docker image runs as non-root. |
+| **Efficiency** | One shared Gemini client (connection reuse). AI calls run off the event loop. A 1-hour LRU cache answers repeated messages (viral scams) instantly without spending quota. Gzip compression and long-lived caching of versioned static assets. Busy models are put on cooldown. |
+| **Accessibility** | Skip link, WAI-ARIA tabs with arrow-key navigation, labels on every field, live regions for results and chat, focus moved to the verdict, visible focus ring, `prefers-reduced-motion`, `dir="auto"` for Arabic/Urdu answers, read-aloud in 20 languages. |
+| **Code quality** | Modular package (`config`, `security`, `analyzer`, `ratelimit`, `emergency`), type hints and docstrings, ruff lint clean. |
+
+Run the checks locally:
+
+```bash
+pip install -r requirements-dev.txt
+ruff check app tests
+pytest --cov=app
+```
+
 ## Architecture
 
 ```
@@ -73,12 +91,6 @@ uvicorn app.main:app --reload
 
 Open http://localhost:8000. Without a key, the app runs in offline mode.
 
-Run the tests:
-
-```bash
-pip install pytest httpx
-pytest -q
-```
 
 ## Deploy
 

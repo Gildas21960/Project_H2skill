@@ -11,13 +11,14 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#4f46e5" />
   <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
-  <link rel="stylesheet" href="/static/styles.css?v=4" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
 </head>
 <body>
+  <a class="skip-link" href="#check">Skip to the scam checker</a>
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="#top" class="brand"><img src="/static/icons/icon-192.png" alt="" width="28" height="28" /> ScamShield</a>
-      <nav class="links" aria-label="Main">
+      <nav class="links" aria-label="Main navigation">
         <a href="#check">Check</a>
         <a href="#how">How it works</a>
         <a href="#library">Scam library</a>
@@ -32,7 +33,7 @@
     <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="wrap">
-        <span class="pill">✨ Powered by Google Gemini · Built for PromptWars 2026</span>
+        <span class="pill"><span aria-hidden="true">✨</span> Powered by Google Gemini · Built for PromptWars 2026</span>
         <h1>Is this message a <span class="grad">scam</span>?<br />Ask in any language.</h1>
         <p class="lead">Paste a suspicious SMS, drop a WhatsApp screenshot or record what the caller said. In seconds, ScamShield's AI tells you <b>if it's a scam</b>, <b>why</b>, and <b>exactly what to do</b>, in your own language.</p>
         <div class="hero-cta">
@@ -57,16 +58,17 @@
               <h2>Check a message</h2>
               <span class="muted small">Free · No sign-up</span>
             </div>
-            <div class="tabs" role="tablist">
-              <button class="tab active" data-tab="text" role="tab" aria-selected="true">✉️ Text</button>
-              <button class="tab" data-tab="image" role="tab" aria-selected="false">🖼️ Screenshot</button>
-              <button class="tab" data-tab="audio" role="tab" aria-selected="false">🎙️ Voice / call</button>
+            <div class="tabs" role="tablist" aria-label="What do you want to check?">
+              <button type="button" class="tab active" id="tab-text" data-tab="text" role="tab" aria-selected="true" aria-controls="panel-text" tabindex="0">✉️ Text</button>
+              <button type="button" class="tab" id="tab-image" data-tab="image" role="tab" aria-selected="false" aria-controls="panel-image" tabindex="-1">🖼️ Screenshot</button>
+              <button type="button" class="tab" id="tab-audio" data-tab="audio" role="tab" aria-selected="false" aria-controls="panel-audio" tabindex="-1">🎙️ Voice / call</button>
             </div>
 
-            <div class="panel" data-panel="text">
-              <textarea id="text" rows="6" placeholder="Paste the suspicious SMS, WhatsApp, email or social-media message here…"></textarea>
-              <div class="examples">
-                <span>Try:</span>
+            <div class="panel" id="panel-text" data-panel="text" role="tabpanel" aria-labelledby="tab-text">
+              <label for="text" class="sr-only">Suspicious message to check</label>
+              <textarea id="text" aria-describedby="privacy-note" rows="6" placeholder="Paste the suspicious SMS, WhatsApp, email or social-media message here…"></textarea>
+              <div class="examples" role="group" aria-label="Example messages">
+                <span aria-hidden="true">Try:</span>
                 <button class="chip" data-example="bank">🏦 Bank KYC</button>
                 <button class="chip" data-example="arrest">👮 Digital arrest</button>
                 <button class="chip" data-example="job">💼 Job offer</button>
@@ -75,24 +77,24 @@
               </div>
             </div>
 
-            <div class="panel hidden" data-panel="image">
+            <div class="panel hidden" id="panel-image" data-panel="image" role="tabpanel" aria-labelledby="tab-image">
               <label class="drop" id="drop">
-                <input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden />
+                <input type="file" id="image" class="sr-only" accept="image/png,image/jpeg,image/webp" aria-describedby="drop-label" />
                 <span id="drop-label">📷 Tap to choose a screenshot of the message or the whole chat<br /><small class="muted">or drop it here · or paste with Ctrl+V</small></span>
-                <img id="preview" alt="" class="hidden" />
+                <img id="preview" alt="Preview of the selected screenshot" class="hidden" />
               </label>
             </div>
 
-            <div class="panel hidden" data-panel="audio">
+            <div class="panel hidden" id="panel-audio" data-panel="audio" role="tabpanel" aria-labelledby="tab-audio">
               <div class="rec">
-                <button id="rec-btn" class="rec-btn" aria-label="Start recording">●</button>
+                <button type="button" id="rec-btn" class="rec-btn" aria-label="Start recording" aria-pressed="false">●</button>
                 <div>
-                  <div id="rec-status">Tap to record what the caller said (max 60 s)</div>
-                  <audio id="rec-player" controls class="hidden"></audio>
+                  <div id="rec-status" role="status" aria-live="polite">Tap to record what the caller said (max 60 s)</div>
+                  <audio id="rec-player" controls class="hidden" aria-label="Your recording"></audio>
                 </div>
               </div>
               <label class="chip upload">📎 Or upload a voice note / call recording
-                <input type="file" id="audio-file" accept="audio/*" hidden />
+                <input type="file" id="audio-file" class="sr-only" accept="audio/*" />
               </label>
             </div>
 
@@ -111,22 +113,22 @@
               </label>
             </div>
 
-            <button id="analyze" class="btn btn-primary btn-block">🔍 Check this message</button>
-            <p class="privacy">🔒 Analysed, then discarded. We never ask for OTPs, PINs or passwords — never share them, even here.</p>
+            <button type="button" id="analyze" class="btn btn-primary btn-block"><span aria-hidden="true">🔍</span> Check this message</button>
+            <p class="privacy" id="privacy-note">🔒 Analysed, then discarded. We never ask for OTPs, PINs or passwords — never share them, even here.</p>
           </div>
 
-          <section id="result" class="card result hidden" aria-live="polite"></section>
+          <section id="result" class="card result hidden" aria-live="polite" aria-label="Analysis result" tabindex="-1"></section>
         </div>
 
         <aside class="side">
-          <button id="emergency" class="card emergency-card">
-            <span class="em-icon">🚨</span>
+          <button type="button" id="emergency" class="card emergency-card">
+            <span class="em-icon" aria-hidden="true">🚨</span>
             <span><b>Already paid or shared a code?</b><br /><small>Get step-by-step emergency help now →</small></span>
           </button>
 
           <div class="card">
-            <div class="card-head"><h3>🕘 Your recent checks</h3><button id="clear-history" class="link-btn">Clear</button></div>
-            <ul id="history" class="history"><li class="muted small">Your checks will appear here (saved only on this device).</li></ul>
+            <div class="card-head"><h3>🕘 Your recent checks</h3><button type="button" id="clear-history" class="link-btn" aria-label="Clear recent checks">Clear</button></div>
+            <ul id="history" class="history" aria-label="Recent checks"><li class="muted small">Your checks will appear here (saved only on this device).</li></ul>
           </div>
 
           <div class="card tips">
@@ -138,7 +140,7 @@
             </ol>
           </div>
 
-          <button id="install" class="btn btn-ghost btn-block hidden">📲 Install ScamShield on this phone</button>
+          <button type="button" id="install" class="btn btn-ghost btn-block hidden">📲 Install ScamShield on this phone</button>
         </aside>
       </div>
     </section>
@@ -187,7 +189,7 @@
           <h2>Scam or not? Test your instinct</h2>
           <p class="muted">6 real-life style messages. Can you spot the scams?</p>
         </div>
-        <div class="card quiz-card" id="quiz-card"></div>
+        <div class="card quiz-card" id="quiz-card" aria-live="polite"></div>
       </div>
     </section>
 
@@ -223,6 +225,6 @@
     </div>
   </footer>
 
-  <script src="/static/app.js?v=4"></script>
+  <script src="/static/app.js?v=5"></script>
 </body>
 </html>

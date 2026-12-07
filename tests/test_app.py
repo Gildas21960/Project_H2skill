@@ -1,4 +1,3 @@
-import pytest
 from fastapi.testclient import TestClient
 
 from app import analyzer, ratelimit
@@ -6,16 +5,6 @@ from app.heuristics import analyze_offline
 from app.main import app
 
 client = TestClient(app)
-
-
-@pytest.fixture(autouse=True)
-def _fresh_limits(monkeypatch):
-    ratelimit.reset()
-    # Tests never call the real Gemini API.
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    yield
-    ratelimit.reset()
 
 
 def test_rate_limit_per_minute():

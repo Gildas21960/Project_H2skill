@@ -115,7 +115,7 @@ Messages are analysed and then discarded. Nothing is stored. The app never asks 
 
 ---
 
-Made by **Scoth SOTOHOU**.
+Made by **Scoth SOTOHOU**. 
 
 ## Demo samples
 
